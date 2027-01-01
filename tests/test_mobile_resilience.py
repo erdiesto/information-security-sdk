@@ -29,7 +29,7 @@ class PlatformTests(unittest.TestCase):
             self.assertEqual(result["decision"], "BLOCKED")
             self.assertFalse(result["warnings"])
             self.assertEqual({f["rule"] for f in result["findings"]},
-                             {"MOB001", "MOB002", "MOB003", "MOB004", "MOB005", "GAME001"})
+                             {"MOB001", "MOB002", "MOB003", "MOB004", "MOB005", "GAME001", "GME003"})
             groups = {g["id"]: g for g in result["report"]["groups"]}
             controls = {c["id"]: c for g in groups.values() for c in g["controls"]}
             self.assertEqual(controls["ROOT"]["status"], "NOT_ASSESSED")

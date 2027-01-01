@@ -69,3 +69,11 @@ For games, `evaluate_game_event` compares a requested event with a server-issued
 - [Mobile reverse skill example](https://github.com/salamander97/mobile-reverse-skill)
 
 The external skills informed routing and coverage review. Their code and instructions are not bundled.
+
+## Reverse engineering signals
+
+The scanner reports source references to debugger checks, signing APIs, process tracing and root/jailbreak artifacts as RES002–RES005. These are static references, not proof of active enforcement. Review the file and surrounding code. The Android collector also reads the current process's TracerPid as a nullable hint. The Apple collector queries the current process for a debugger flag where Darwin supports it. A failed query is unknown.
+
+These signals can be absent, spoofed or triggered by legitimate development tools. Combine them with server-verified attestation, request binding and risk-based step-up. Do not automatically block users based on a local hint. The SDK does not prevent reverse engineering or implement a complete anti-tamper system.
+
+The native collectors also expose a nullable instrumentation hint based on a limited set of loaded-image names in the current process. Raw paths are not returned. RES006 locates source references to image inspection. This does not detect every instrumentation method, and it cannot detect offline analysis of a distributed binary. Use server-side attestation and risk review for sensitive actions.

@@ -9,6 +9,9 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 
 from .analysis import scan, index_documents, retrieve
 from .platform_checks import scan_platforms, grouped_report
+from .game_checks import scan_games
+from .resilience_checks import scan_resilience
+from .game_coverage import game_coverage
 from .fintech import scan_fintech
 from .disclosure import scan_disclosure, run_disclosure_check
 from .query_safety import scan_queries
@@ -111,13 +114,20 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
            hsts_manifest=None, ca_file=None, disclosure_manifest=None):
     checked = set()
     findings, warnings = scan(source, checked)
-    observations = []
+    observations, resilience_warnings = scan_resilience(source)
+    warnings.extend(resilience_warnings)
     platform_findings, platform_warnings, platform_checked = scan_platforms(source, observations)
     checked.update(platform_checked)
     if platform_checked:
         warnings = [w for w in warnings if w != "No supported source files were scanned"]
     findings.extend(platform_findings)
     warnings.extend(platform_warnings)
+    games, game_warnings, game_checked = scan_games(source)
+    findings.extend(games)
+    warnings.extend(w for w in game_warnings if w not in warnings)
+    checked.update(game_checked)
+    if game_checked:
+        warnings = [w for w in warnings if w != "No supported source files were scanned"]
     finance, finance_warnings, finance_checked, finance_observations = scan_fintech(source)
     findings.extend(finance)
     warnings.extend(w for w in finance_warnings if w not in warnings)
@@ -159,6 +169,8 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
     if disclosure_run is not None:
         result["report"]["disclosure_test"] = disclosure_run
     result["report"]["owasp"] = coverage
+    if game_checked:
+        result["report"]["game_coverage"] = game_coverage(games)
     result["unmet_owasp"] = unmet
     if unmet:
         result["decision"] = "BLOCKED"

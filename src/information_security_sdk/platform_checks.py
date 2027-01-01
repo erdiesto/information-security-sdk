@@ -24,9 +24,15 @@ GROUPS = (
         "ROOT": "Root and jailbreak behavior", "ATTEST": "Server-verified attestation",
         "DEBUG": "Debugger and instrumentation resilience", "TAMPER": "Code and resource integrity",
         "RES001": "Android release minification setting",
+        "RES002": "Debugger detection reference", "RES003": "Signing verification reference",
+        "RES004": "Process tracing signal reference", "RES005": "Root or jailbreak artifact reference",
+        "RES006": "Loaded image inspection reference",
         "OBFUSCATION": "Release symbol and artifact exposure"}),
     ("game_economy", "Game integrity", {
-        "GAME001": "Unity local preference writes", "AUTHORITY": "Server-authoritative game state",
+        "GAME001": "Unity local preference writes",
+        "GME001": "Godot resource packs", "GME002": "Godot RPC peer permissions",
+        "GME003": "Unity economy preferences", "GME004": "Unity asset bundles",
+        "GME005": "Unity RPC ownership", "GME006": "Unreal server RPC review", "AUTHORITY": "Server-authoritative game state",
         "REPLAY": "Replay and duplicate rewards", "BOT": "Automation and abuse controls"}),
     ("query_security", "Database query security", {
         "SQL001": "Python dynamic SQL construction", "SQL002": "JavaScript SQL interpolation"}),
