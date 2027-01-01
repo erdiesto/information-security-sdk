@@ -1,6 +1,6 @@
 """Local-first security assessment tools."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .protection import protect_me
 from .rate_limit import RateLimiter

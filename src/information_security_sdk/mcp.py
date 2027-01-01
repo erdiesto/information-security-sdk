@@ -63,7 +63,7 @@ def handle(root, message):
         requested = message.get("params", {}).get("protocolVersion")
         versions = {"2024-11-05", "2025-03-26", "2025-06-18"}
         result = {"protocolVersion": requested if requested in versions else "2025-06-18",
-                  "capabilities": {"tools": {}}, "serverInfo": {"name": "infosec-sdk", "version": "0.1.0"}}
+                  "capabilities": {"tools": {}}, "serverInfo": {"name": "infosec-sdk", "version": "0.2.0"}}
     elif method == "ping":
         result = {}
     elif method == "tools/list":

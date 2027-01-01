@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "information-security-skill"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source AI security skills and local application security assessment tools"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
