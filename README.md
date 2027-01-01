@@ -1,6 +1,8 @@
-# Information Security SDK
+# Information Security Skill
 
-An open-source, local-first application security SDK for AI-assisted assessment, policy enforcement and authorized security testing. Includes a `/protectMe` integration for AI tool hosts.
+Open-source AI security skills for Claude Code, Codex and MCP hosts. Assess web, mobile and fintech applications with `/protectMe`, OWASP evidence reports and a local Python SDK.
+
+[English overview and installation](docs/overview.md) · [Release notes](docs/releases/v0.1.0.md) · [SEO and GEO](docs/seo-geo-strategy.md)
 
 AI destekli tehditleri ve AI uygulamalarındaki güvenlik sorunlarını değerlendirmeye yönelik açık kaynak, yerel öncelikli bir güvenlik platformunun ilk sürümü.
 
@@ -12,7 +14,7 @@ Python 3.11 veya üstü gerekir. Depo kökünde aşağıdaki komutları kullanı
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-infosec-sdk scan examples/demo/app
+infosec-skill scan examples/demo/app
 infosec-sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
 infosec-sdk lab lab/cases.json
 ```
@@ -106,3 +108,7 @@ The [fintech security guide](docs/fintech-security.md) covers TLS pinning eviden
 [OWASP kapsam rehberi](docs/owasp-coverage.md) sürümlü ASVS, MASVS, WSTG ve MASTG kataloglarını, kanıt durumlarını ve sınırlı yerel HSTS doğrulamasını açıklar. Katalogdaki her madde otomatik test edilmiş sayılmaz.
 
 [Bilgi sızıntısı kontrolleri](docs/information-disclosure.md) iç hostname/IP, sistem kullanıcı bilgileri, hata izleri ve yetkisiz yanıtlardaki olası veri alanlarını değerlendirir.
+
+## İlk sürüm
+
+[v0.1.0 sürüm notları](docs/releases/v0.1.0.md) kurulum varlıklarını ve kapsam sınırlarını açıklar. SQL injection adayları ve uygulama düzeyinde hız sınırı için [sorgu ve erişilebilirlik rehberine](docs/query-and-availability.md) bakın.

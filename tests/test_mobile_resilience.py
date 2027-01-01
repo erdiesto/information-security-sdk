@@ -73,7 +73,7 @@ class PlatformTests(unittest.TestCase):
 
     def test_skill_copies_match(self):
         root = Path(__file__).resolve().parents[1]
-        for name in ("protect-me", "reverse-engineering-resilience", "fintech-security"):
+        for name in ("protect-me", "reverse-engineering-resilience", "fintech-security", "information-security-skill"):
             canonical = (root / "skills" / name / "SKILL.md").read_bytes()
             for provider in (".agents", ".claude"):
                 self.assertEqual(canonical, (root / provider / "skills" / name / "SKILL.md").read_bytes())

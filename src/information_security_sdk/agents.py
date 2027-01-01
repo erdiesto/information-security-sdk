@@ -11,6 +11,7 @@ from .analysis import scan, index_documents, retrieve
 from .platform_checks import scan_platforms, grouped_report
 from .fintech import scan_fintech
 from .disclosure import scan_disclosure, run_disclosure_check
+from .query_safety import scan_queries
 from .triage import apply_reviews
 from .owasp_coverage import build_coverage, coverage_gate, run_hsts_check
 
@@ -122,6 +123,10 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
     warnings.extend(w for w in finance_warnings if w not in warnings)
     checked.update(finance_checked)
     observations.extend(finance_observations)
+    queries, query_warnings, query_checked = scan_queries(source)
+    findings.extend(queries)
+    warnings.extend(w for w in query_warnings if w not in warnings)
+    checked.update(query_checked)
     disclosure, disclosure_warnings, disclosure_checked = scan_disclosure(source)
     findings.extend(disclosure)
     warnings.extend(w for w in disclosure_warnings if w not in warnings)

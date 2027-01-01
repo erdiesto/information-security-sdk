@@ -17,7 +17,7 @@ def read_json(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="infosec-sdk", description="Local security assessment")
+    parser = argparse.ArgumentParser(prog="infosec-skill", description="Local security assessment")
     commands = parser.add_subparsers(dest="command", required=True)
     static = commands.add_parser("scan", help="Read-only static scan")
     static.add_argument("source", type=Path)

@@ -1,6 +1,6 @@
 ---
 name: information-security
-description: Assess an authorized local repository with infosec-sdk, retrieve its security knowledge, and explain policy decisions. Use when asked to review application security findings or integrate the Information Security SDK.
+description: Assess an authorized local repository with infosec-sdk, retrieve its security knowledge, and explain policy decisions. Use when asked to review application security findings or integrate Information Security Skill.
 ---
 
 # Information Security

@@ -3,15 +3,20 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "information-security-sdk"
+name = "information-security-skill"
 version = "0.1.0"
-description = "Local-first AI application security assessment and policy gate"
+description = "Open-source AI security skills and local application security assessment tools"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 readme = "README.md"
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/erdiesto/information-security-skill"
+Documentation = "https://github.com/erdiesto/information-security-skill/blob/main/docs/overview.md"
+
 [project.scripts]
+infosec-skill = "information_security_sdk.cli:main"
 infosec-sdk = "information_security_sdk.cli:main"
 infosec-sdk-mcp = "information_security_sdk.mcp:main"
 infosec-sdk-api = "information_security_sdk.api:main"

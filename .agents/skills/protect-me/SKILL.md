@@ -1,6 +1,6 @@
 ---
 name: protect-me
-description: Handle /protectMe requests to assess an authorized local project with the Information Security SDK. Use for read-only security review and policy decisions, including when the user asks for protect me.
+description: Handle /protectMe requests to assess an authorized local project with Information Security Skill. Use for read-only security review and policy decisions, including when the user asks for protect me.
 ---
 
 # Protect Me
