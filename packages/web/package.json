@@ -1,0 +1,9 @@
+{
+  "name": "@bilgi-guvenligi/web",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser security event integration for Bilgi Güvenliği SDK",
+  "exports": "./index.js",
+  "license": "Apache-2.0",
+  "files": ["index.js", "index.d.ts"]
+}

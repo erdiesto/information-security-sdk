@@ -1,0 +1,38 @@
+name: Owner release
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.actor == 'erdiesto' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: '3.12'
+      - name: Evaluate release candidate
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m bilgi_guvenligi_sdk lab lab/cases.json
+          python -m bilgi_guvenligi_sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
+      - name: Package zipapp
+        run: |
+          mkdir -p dist
+          python -m zipapp src -m bilgi_guvenligi_sdk.cli:main -p '/usr/bin/env python3' -o dist/bgsec.pyz
+          shasum -a 256 dist/bgsec.pyz > dist/bgsec.pyz.sha256
+      - name: Upload release artifacts to workflow
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bgsec-${{ github.sha }}
+          path: dist/

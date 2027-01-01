@@ -1,0 +1,5 @@
+[
+  {"name": "bounded input", "source": "fixtures/safe", "rules": []},
+  {"name": "dynamic execution candidate", "source": "fixtures/dynamic", "rules": ["BG001"]},
+  {"name": "shell execution candidate", "source": "fixtures/shell", "rules": ["BG002"]}
+]

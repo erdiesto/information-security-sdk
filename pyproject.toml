@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilgi-guvenligi-sdk"
+version = "0.1.0"
+description = "Local-first AI application security assessment and policy gate"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+bgsec = "bilgi_guvenligi_sdk.cli:main"
+bgsec-mcp = "bilgi_guvenligi_sdk.mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
