@@ -1,5 +1,7 @@
 # Information Security SDK
 
+An open-source, local-first application security SDK for AI-assisted assessment, policy enforcement and authorized security testing. Includes a `/protectMe` integration for AI tool hosts.
+
 AI destekli tehditleri ve AI uygulamalarındaki güvenlik sorunlarını değerlendirmeye yönelik açık kaynak, yerel öncelikli bir güvenlik platformunun ilk sürümü.
 
 ## Hızlı başlangıç
@@ -66,6 +68,12 @@ await security.report("auth_failed");
 `/security/events` alıcısını kendi backend'inizde uygulayın. Kimlik doğrulama, CSRF koruması, giriş doğrulaması ve hız sınırı ekleyin. Tarayıcı olayları güvenilir yetki kanıtı değildir. Paket henüz npm üzerinde yayımlanmadı. Mobil adaptörler sonraki sürüm kapsamındadır.
 
 ## Claude Code, Codex ve DeepSeek
+
+`/protectMe` için SDK, CLI ve MCP girişleri bulunur. Claude Code komutu ve Codex skill'i dahildir. GPT ve DeepSeek için uygulama tarafında araç bağlantısı gerekir. [Protect Me entegrasyonu](docs/protect-me.md)
+
+Sunucuda veri erişimi, dışa aktarım, AI araç yetkileri ve denetim kayıtları için [runtime kontrolleri](docs/runtime-security.md) kullanılabilir.
+
+SEO ve GEO değerlendirmesi için `skills/seo-geo/` skill'i sağlanır. [Google arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 
 Ortak skill `skills/information-security/SKILL.md` içindedir. Claude Code ve Codex için `.claude/skills/` ve `.agents/skills/` kopyaları bulunur. `infosec-sdk-mcp` salt okunur MCP araçları sunar. DeepSeek kullanan istemcide MCP veya araç çağrısı desteği gerekir. Kurulum ve sınırlar [AI entegrasyon rehberinde](docs/ai-integration.md) açıklanır.
 

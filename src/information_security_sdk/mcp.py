@@ -7,8 +7,11 @@ from pathlib import Path
 
 from .agents import assess
 from .analysis import index_documents, retrieve, scan
+from .protection import protect_me
 
 TOOLS = [
+    {"name": "protect_me", "description": "Read-only security assessment for an authorized workspace, using its approved security-policy.json.",
+     "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}, "knowledge": {"type": "string"}}, "required": ["path"], "additionalProperties": False}},
     {"name": "security_scan", "description": "Read-only static scan of an authorized workspace directory.",
      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"], "additionalProperties": False}},
     {"name": "security_assess", "description": "Evaluate static findings against the workspace security-policy.json.",
@@ -28,11 +31,15 @@ def scoped(root, value):
 
 
 def call(root, name, args):
-    allowed = {"security_scan": {"path"}, "security_assess": {"path", "knowledge"},
+    allowed = {"protect_me": {"path", "knowledge"}, "security_scan": {"path"}, "security_assess": {"path", "knowledge"},
                "security_knowledge": {"path", "query"}}
     if name not in allowed or not isinstance(args, dict) or set(args) - allowed[name]:
         raise ValueError("Unknown tool or invalid arguments")
     path = scoped(root, args["path"])
+    if name == "protect_me":
+        policy = scoped(root, "security-policy.json")
+        knowledge = scoped(root, args["knowledge"]) if "knowledge" in args else None
+        return protect_me(path, policy, knowledge)
     if name == "security_scan":
         findings, warnings = scan(path)
         return {"findings": findings, "warnings": warnings}

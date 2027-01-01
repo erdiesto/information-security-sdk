@@ -14,6 +14,7 @@ dependencies = []
 [project.scripts]
 infosec-sdk = "information_security_sdk.cli:main"
 infosec-sdk-mcp = "information_security_sdk.mcp:main"
+infosec-sdk-api = "information_security_sdk.api:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

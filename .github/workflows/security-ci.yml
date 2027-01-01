@@ -25,6 +25,10 @@ jobs:
         run: |
           cmp skills/information-security/SKILL.md .claude/skills/information-security/SKILL.md
           cmp skills/information-security/SKILL.md .agents/skills/information-security/SKILL.md
+          cmp skills/protect-me/SKILL.md .claude/skills/protect-me/SKILL.md
+          cmp skills/protect-me/SKILL.md .agents/skills/protect-me/SKILL.md
+          cmp skills/seo-geo/SKILL.md .claude/skills/seo-geo/SKILL.md
+          cmp skills/seo-geo/SKILL.md .agents/skills/seo-geo/SKILL.md
       - name: Evaluate lab fixtures
         env:
           PYTHONPATH: src

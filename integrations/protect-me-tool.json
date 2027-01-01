@@ -1,0 +1,16 @@
+{
+  "type": "function",
+  "function": {
+    "name": "protect_me",
+    "description": "Read-only assessment of an authorized workspace using its approved security policy.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string", "description": "Workspace-relative source directory"},
+        "knowledge": {"type": "string", "description": "Optional workspace-relative knowledge directory"}
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    }
+  }
+}

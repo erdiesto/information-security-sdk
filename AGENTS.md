@@ -7,3 +7,5 @@
 - Security policy and workflow changes require the owner's review.
 - Keep customer data and secrets out of examples, logs and model requests.
 - For SDK assessment tasks, use `skills/information-security/SKILL.md`.
+- For `/protectMe`, use `skills/protect-me/SKILL.md` and the read-only `protect_me` tool.
+- For public discoverability, use `skills/seo-geo/SKILL.md`.

@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: Information Security SDK Protect Me
+  version: 0.1.0
+  description: Read-only assessment adapter. Replace the server URL with your authenticated HTTPS gateway.
+servers:
+  - url: https://your-authenticated-gateway.example
+security:
+  - bearerAuth: []
+paths:
+  /protectMe:
+    post:
+      operationId: protectMe
+      summary: Assess an authorized project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [path]
+              properties:
+                path:
+                  type: string
+                  description: Directory relative to the configured workspace
+                knowledge:
+                  type: string
+                  description: Optional authorized knowledge directory
+      responses:
+        '200':
+          description: Assessment with policy decision and findings
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Invalid scope or policy
+        '401':
+          description: Unauthorized
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

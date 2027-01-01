@@ -28,6 +28,12 @@ Source [Kurt Gürler Partners, summary of March notifications](https://tr.linked
 
 ## Security lessons to evaluate
 
+## 1 January 2027 social allegation
+
+A complaint posted on 1 January refers to social media claims that Garanti BBVA Türkiye customer information had been shared online. This is an unverified report of a claim. The specific alleged Ekşi entry and the underlying incident could not be independently verified in the sources reviewed. No AI involvement was established. Do not ingest alleged leaked customer data to investigate the claim.
+
+Source [Public complaint listing](https://www.sikayetvar.com/garanti-bbva)
+
 - Availability monitoring and service-provider coordination for traffic disruptions.
 - Data access and outbound email controls, audit trails and investigation of repeated transfers.
 - Distinguish a reported symptom, a suspected cause and a verified cause in the knowledge base.
