@@ -112,3 +112,9 @@ The [fintech security guide](docs/fintech-security.md) covers TLS pinning eviden
 ## İlk sürüm
 
 [v0.1.0 sürüm notları](docs/releases/v0.1.0.md) kurulum varlıklarını ve kapsam sınırlarını açıklar. SQL injection adayları ve uygulama düzeyinde hız sınırı için [sorgu ve erişilebilirlik rehberine](docs/query-and-availability.md) bakın.
+
+[Offline penetration-testing exercises](docs/pentest-lab.md) — `infosec-sdk pentest-lab`.
+
+[Detailed reports and feedback](docs/reporting-and-feedback.md)
+
+[Game security review](docs/game-security.md) · [Published bounty scope](docs/bounty-scope.md)

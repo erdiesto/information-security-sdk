@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .agents import assess
+from .reporting import render_report
 
 
 def protect_me(source, policy, knowledge=None):
@@ -11,4 +12,6 @@ def protect_me(source, policy, knowledge=None):
     config = json.loads(Path(policy).read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise ValueError("Policy must be a JSON object")
-    return assess(Path(source), Path(knowledge) if knowledge else None, config)
+    result = assess(Path(source), Path(knowledge) if knowledge else None, config)
+    result["human_report"] = render_report(result)
+    return result

@@ -1,0 +1,20 @@
+[
+  {"id":"GAME-R01","area":"Server authority","engines":["all"],"rules":["GME003"],"evidence":"Verify that a trusted server determines balances, damage, scores and inventory."},
+  {"id":"GAME-R02","area":"Ownership and RPC","engines":["Godot","Unity","Unreal"],"rules":["GME002","GME005","GME006"],"evidence":"Verify sender identity, ownership, allowed actions and bounds in server handlers."},
+  {"id":"GAME-R03","area":"Reward replay and idempotency","engines":["all"],"rules":[],"evidence":"Verify duplicate completion and retry events cannot award twice."},
+  {"id":"GAME-R04","area":"Trading and economy","engines":["all"],"rules":[],"evidence":"Verify atomic inventory transfers, conservation of items and concurrent trade handling."},
+  {"id":"GAME-R05","area":"Purchases and refunds","engines":["all"],"rules":[],"evidence":"Verify receipt validation, entitlement revocation and duplicate purchase handling."},
+  {"id":"GAME-R06","area":"Save and local state","engines":["all"],"rules":["GME003"],"evidence":"Verify local saves cannot grant authoritative rewards or paid entitlements."},
+  {"id":"GAME-R07","area":"Godot resource packs","engines":["Godot"],"rules":["GME001"],"evidence":"Verify pack provenance, signatures, override behavior and mod trust boundaries."},
+  {"id":"GAME-R08","area":"Unity asset delivery","engines":["Unity"],"rules":["GME004"],"evidence":"Verify bundle and Addressables provenance, integrity and untrusted content restrictions."},
+  {"id":"GAME-R09","area":"Unreal replication","engines":["Unreal"],"rules":["GME006"],"evidence":"Verify server RPC handlers validate game rules and replicated data reveals only intended state."},
+  {"id":"GAME-R10","area":"Matchmaking and ranking","engines":["all"],"rules":[],"evidence":"Verify match results and rankings originate from trusted match services."},
+  {"id":"GAME-R11","area":"Movement and combat","engines":["all"],"rules":[],"evidence":"Verify movement, timing, hit and cooldown constraints with server reconciliation."},
+  {"id":"GAME-R12","area":"Automation and bots","engines":["all"],"rules":[],"evidence":"Review abuse signals, rate limits, false positives and appeals."},
+  {"id":"GAME-R13","area":"Mods and user content","engines":["all"],"rules":[],"evidence":"Review mod permissions, parsing limits, signatures and untrusted script isolation."},
+  {"id":"GAME-R14","area":"Dependency and build security","engines":["all"],"rules":[],"evidence":"Review pinned dependencies, plugin provenance, CI secrets and artifact signing."},
+  {"id":"GAME-R15","area":"Client resilience","engines":["all"],"rules":[],"evidence":"Assess integrity signals and server response to tampering without relying solely on client checks."},
+  {"id":"GAME-R16","area":"Network and resource abuse","engines":["all"],"rules":[],"evidence":"Review message size and rate limits, connection budgets and bounded recovery tests."},
+  {"id":"GAME-R17","area":"Privacy and telemetry","engines":["all"],"rules":[],"evidence":"Review player identifiers, chat, logs, consent, retention and access controls."},
+  {"id":"GAME-R18","area":"Accounts and platform links","engines":["all"],"rules":[],"evidence":"Verify account linking, session revocation, platform identity and recovery isolation."}
+]

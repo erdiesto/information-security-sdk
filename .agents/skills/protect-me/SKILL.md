@@ -22,3 +22,5 @@ For banking or fintech targets, also use the fintech-security skill when availab
 Read `report.owasp.summary` and `report.owasp.entries`. Report tested scope and evidence separately from candidates and untested requirements. A policy assertion, a review note, a model answer or a static match cannot establish PASS. Report `unmet_owasp` when the gate blocks. Do not run active checks as part of this read-only skill.
 
 Report information disclosure candidates for internal addresses, hostnames, system user data, paths and stack traces. Public addresses and intended user responses alone do not establish a vulnerability. Never repeat sensitive values in the report.
+
+Present `human_report` to the user with the decision, evidence, locations, remediation, coverage warnings and untested controls. For CLI use `infosec-sdk protect-me SOURCE --policy POLICY --format markdown`. A policy PASS is limited to its configured rules. Never automatically submit target findings to GitHub.
