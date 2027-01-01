@@ -9,3 +9,5 @@
 - For SDK assessment tasks, use `skills/information-security/SKILL.md`.
 - For `/protectMe`, use `skills/protect-me/SKILL.md` and the read-only `protect_me` tool.
 - For public discoverability, use `skills/seo-geo/SKILL.md`.
+- For mobile, game and reverse engineering resilience reviews, use `skills/reverse-engineering-resilience/SKILL.md` alongside the assessment skill.
+- For banking and fintech reviews, use `skills/fintech-security/SKILL.md`.

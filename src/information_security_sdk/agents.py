@@ -8,6 +8,9 @@ from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 
 from .analysis import scan, index_documents, retrieve
+from .platform_checks import scan_platforms, grouped_report
+from .fintech import scan_fintech
+from .triage import apply_reviews
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -95,23 +98,40 @@ def policy_agent(findings, warnings, policy):
         raise ValueError("Policy block_rules must be a list of rule IDs")
     if not isinstance(policy.get("block_incomplete", True), bool):
         raise ValueError("Policy block_incomplete must be boolean")
-    blocked = [f for f in findings if f["rule"] in rules]
+    blocked = [f for f in findings if f["rule"] in rules and f["status"] != "reviewed_false_positive"]
     incomplete = bool(warnings) and policy.get("block_incomplete", True)
     return {"decision": "BLOCKED" if blocked or incomplete else "PASSED", "blocking_findings": blocked,
             "incomplete": bool(incomplete)}
 
 
 def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None, model=None):
-    findings, warnings = scan(source)
+    checked = set()
+    findings, warnings = scan(source, checked)
+    observations = []
+    platform_findings, platform_warnings, platform_checked = scan_platforms(source, observations)
+    checked.update(platform_checked)
+    if platform_checked:
+        warnings = [w for w in warnings if w != "No supported source files were scanned"]
+    findings.extend(platform_findings)
+    warnings.extend(platform_warnings)
+    finance, finance_warnings, finance_checked, finance_observations = scan_fintech(source)
+    findings.extend(finance)
+    warnings.extend(w for w in finance_warnings if w not in warnings)
+    checked.update(finance_checked)
+    observations.extend(finance_observations)
     if (manifest is None) != (base_url is None):
         raise ValueError("Provide both a probe manifest and base URL")
     if manifest is not None:
         dynamic, errors = dynamic_agent(manifest, base_url)
         findings.extend(dynamic)
         warnings.extend(errors)
+        if not errors and any(p.get("id") == "DYN001" for p in manifest):
+            checked.add("DYN001")
     references, knowledge_warnings = knowledge_agent(knowledge, findings)
     warnings.extend(knowledge_warnings)
-    result = {"findings": findings, "references": references, "warnings": warnings}
+    apply_reviews(source, findings, policy)
+    result = {"findings": findings, "references": references, "warnings": warnings,
+              "report": grouped_report(findings, checked, warnings, observations)}
     result.update(policy_agent(findings, warnings, policy))
     if llm_url:
         if not model:

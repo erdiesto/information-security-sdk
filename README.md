@@ -65,7 +65,11 @@ const security = createSecurityClient({ endpoint: "/security/events" });
 await security.report("auth_failed");
 ```
 
-`/security/events` alıcısını kendi backend'inizde uygulayın. Kimlik doğrulama, CSRF koruması, giriş doğrulaması ve hız sınırı ekleyin. Tarayıcı olayları güvenilir yetki kanıtı değildir. Paket henüz npm üzerinde yayımlanmadı. Mobil adaptörler sonraki sürüm kapsamındadır.
+`/security/events` alıcısını kendi backend'inizde uygulayın. Kimlik doğrulama, CSRF koruması, giriş doğrulaması ve hız sınırı ekleyin. Tarayıcı olayları güvenilir yetki kanıtı değildir. Paket henüz npm üzerinde yayımlanmadı. Android ve iOS sinyal toplayıcıları ile sınırları [mobil ve oyun rehberinde](docs/mobile-game-resilience.md) açıklanır.
+
+## Mobil, oyun ve reverse engineering
+
+`/protectMe` raporu kontrolleri gruplar. Android/iOS yapılandırmaları, root/jailbreak sinyalleri, release minification ve oyun bütünlüğü için kapsam ve eksik kanıt durumları [mobil ve oyun rehberinde](docs/mobile-game-resilience.md) açıklanır. `reverse-engineering-resilience` skill'i Claude Code ve Codex için bulunur.
 
 ## Claude Code, Codex ve DeepSeek
 
@@ -92,3 +96,7 @@ Buy Me a Coffee, GitHub Sponsors ve yatırımcı iletişim kanalı yol haritası
 ## Lisans
 
 Apache License 2.0. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
+
+## Banking and fintech
+
+The [fintech security guide](docs/fintech-security.md) covers TLS pinning evidence, transaction checks and expiring false-positive reviews. The `fintech-security` skill is available for Claude Code and Codex.

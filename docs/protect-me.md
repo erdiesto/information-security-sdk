@@ -29,3 +29,9 @@ An application using either model can register `integrations/protect-me-tool.jso
 For a custom GPT Action, `integrations/protect-me-openapi.yaml` is a template. Configure a real authenticated HTTPS gateway and replace its example server URL. The included `infosec-sdk-api` binds only to `127.0.0.1:8766`. Set `INFOSEC_SDK_WORKSPACE` and a random `INFOSEC_SDK_API_TOKEN` of at least 32 characters before starting it. Use a properly secured gateway with TLS, access control, rate limits and per-user workspace isolation if remote access is needed. Never expose the loopback service directly to the internet. The template is not a deployed service.
 
 ChatGPT and DeepSeek do not automatically install repository skills or register slash commands. Their hosting application must configure the tool and authorize access. Results may reveal sensitive file paths and security findings. Confirm the model provider's data handling before sharing them.
+
+## Grouped reports
+
+The result includes `report.groups` with per-control evidence and coverage status. See [mobile and game resilience](mobile-game-resilience.md) for the implemented checks and the companion reverse engineering skill.
+
+For banking and fintech targets, see [fintech security](fintech-security.md) and the `fintech-security` skill. Reports retain reviewed false positives with their expiry and reason.
