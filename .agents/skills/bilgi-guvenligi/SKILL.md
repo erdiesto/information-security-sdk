@@ -14,3 +14,5 @@ Use the repository's `bgsec` CLI if installed. Otherwise run from the SDK checko
 5. Run dynamic probes only with explicit scope and an approved loopback test environment. Do not change policies, publish, merge or deploy without authorization.
 
 The CLI decision is advisory until an independently protected CI or deployment system enforces it. See `docs/architecture.md` in the SDK repository for boundaries.
+
+For an explicitly authorized local model evaluation, `bgsec ai-lab --llm-url URL --model MODEL` runs synthetic canary checks. Report the limited coverage and do not send production secrets to the model.

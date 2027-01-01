@@ -7,6 +7,7 @@ Başlangıçta bir koordinatör ve beş uzman rol yeterli. Model kullanımını 
 - Yerel statik kurallar, sınırlı dinamik kontrol, metin getirme ve isteğe bağlı yerel model açıklaması.
 - Yapılandırılabilir politika kararı ve örnek güvenlik senaryolarını değerlendiren lab komutu.
 - Web olay SDK'sı, Python CLI ve AI skill.
+- Yerel model için sentetik işaretleyici kullanan üç AI güvenlik senaryosu. Bu kontroller isteğe bağlıdır ve geniş kapsamlı AI güvenlik değerlendirmesi gereksinimini karşılamaz.
 - GitHub Actions güvenlik akışı ve sahibin başlatabildiği paket oluşturma akışı.
 
 ## Sonraki aşamalar

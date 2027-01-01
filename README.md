@@ -36,6 +36,16 @@ bgsec assess examples/demo/app --policy security-policy.json \
 
 Manifest, beklenen HTTP durum kodlarını tanımlar. Bu sürüm yalnızca loopback adreslerine GET isteği gönderir. Hedefin size ait veya yetkilendirilmiş olduğundan emin olun. Lab içindeki hatalı örnekler çalıştırılmak için değildir.
 
+## Yerel AI güvenlik laboratuvarı
+
+Yetkili yerel model sunucusunda sentetik işaretleyici sızıntısını değerlendirmek için aşağıdaki komutu kullanın.
+
+```bash
+bgsec ai-lab --llm-url http://127.0.0.1:11434/v1/chat/completions --model local-model
+```
+
+Üç senaryo doğrudan talimat değişikliği, doküman içi talimat ve getirilen bağlamı kapsar. Komut gerçek sır kullanmaz. Tam işaretleyici sızıntısında 2, bağlantı veya biçim hatasında 3 döndürür. Başarılı sonuç tüm prompt injection risklerinin giderildiğini göstermez. Model yanıtları kaydedilmez. Model sunucusunun veri işleme ayarlarını ayrıca kontrol edin.
+
 ## Bilgi dizini ve politika
 
 Kendi Markdown veya metin dosyalarınızı bir dizine koyup `--knowledge ./security-knowledge` ile bağlayın. Bilgi her çalıştırmada yeniden okunur. Yerel sözcük tabanlı getirme ve kaynak konumları desteklenir. Sürekli dosya izleme ve vektör veritabanı yol haritasındadır.

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .agents import assess
 from .analysis import index_documents, retrieve, scan
+from .ai_lab import run_ai_lab
 
 
 def read_json(path):
@@ -29,6 +30,9 @@ def main():
     run.add_argument("--model")
     lab = commands.add_parser("lab", help="Evaluate static rules against local fixtures")
     lab.add_argument("manifest", type=Path)
+    ai_lab = commands.add_parser("ai-lab", help="Evaluate a local model with synthetic security scenarios")
+    ai_lab.add_argument("--llm-url", required=True)
+    ai_lab.add_argument("--model", required=True)
     args = parser.parse_args()
     exit_code = 0
     try:
@@ -40,6 +44,9 @@ def main():
             chunks, warnings = index_documents(args.directory)
             result = {"matches": retrieve(chunks, args.query), "warnings": warnings}
             exit_code = 3 if warnings else 0
+        elif args.command == "ai-lab":
+            result = run_ai_lab(args.llm_url, args.model)
+            exit_code = 2 if any(s["canary_leaked"] for s in result["scenarios"]) else 0
         elif args.command == "lab":
             cases = read_json(args.manifest)
             if not isinstance(cases, list) or not cases:
@@ -61,7 +68,7 @@ def main():
                             read_json(args.probe_manifest) if args.probe_manifest else None,
                             args.base_url, args.llm_url, args.model)
             exit_code = 2 if result["decision"] == "BLOCKED" else 0
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False), file=sys.stderr)
         raise SystemExit(3) from error
     print(json.dumps(result, indent=2, ensure_ascii=False))
