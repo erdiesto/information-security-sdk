@@ -11,6 +11,10 @@ Start with one coordinator and five logical specialist roles. Use a model only w
 - GitHub Actions security CI and owner-triggered release packaging.
 - Game security source indicators, local mobile integrity hints and explicit public bounty header checks.
 
+## Security layers
+
+See the [security layer review plan](security-layers.md) for evidence requirements, current automation and priorities.
+
 ## Next
 
 - Expand authorized staging validation for SQL injection, business logic and other OWASP controls.

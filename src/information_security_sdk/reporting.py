@@ -78,6 +78,16 @@ def render_report(result):
         for topic in game:
             lines.append(f"- {cell(topic['id'])} — {cell(topic['area'])} — {cell(topic['status'])}. "
                          f"Evidence needed: {cell(topic['evidence'])}")
+    layers = report.get("security_layers", [])
+    if layers:
+        lines += ["", "## Security layers and verification plan", "",
+                  "CANDIDATE indicates a matching source finding. NOT_TESTED indicates no verified test for this layer. Neither establishes a pass."]
+        for layer in layers:
+            lines += ["", f"### {cell(layer['name'])} — {cell(layer['status'])}",
+                      f"- Verification: {cell(layer['verification'])}",
+                      f"- Evidence needed: {cell(layer['evidence_needed'])}"]
+            if layer["candidate_rules"]:
+                lines.append("- Candidate rules: " + ", ".join(cell(r) for r in layer["candidate_rules"]))
     lines += ["", "## Next steps",
               "- Review each candidate against its surrounding code and intended trust boundary.",
               "- Fix confirmed issues and rerun the relevant checks.",
