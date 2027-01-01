@@ -33,6 +33,10 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m information_security_sdk lab lab/cases.json
+      - name: Check runtime security boundaries
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
       - name: Assess demo against policy
         env:
           PYTHONPATH: src

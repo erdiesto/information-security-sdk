@@ -14,7 +14,7 @@ if not decision["allowed"]:
     raise PermissionError(decision["reason"])
 ```
 
-Agent calls require both the principal's permissions and delegated permissions. Tool calls additionally require `tool:NAME`. Restricted exports are denied. Other sensitive exports and transfers require verified approval. Export domains are exact matches against server-validated destinations. The application must independently validate the actual destination and prevent SSRF.
+Agent calls require both the principal's permissions and delegated permissions. Tool calls additionally require `tool:NAME`. Restricted exports are denied. Sensitive exports, transfers and tool calls require verified approval. Export domains are exact matches against server-validated destinations. The application must independently validate the actual destination and prevent SSRF.
 
 An optional `AuditLog(path, key)` records decisions in SQLite with HMAC chaining and pseudonymous identifiers. Keep the key outside the database, protect file permissions, and store trusted chain heads externally to detect truncation. `verify(expected_head)` checks against an externally retained head. Audit write errors propagate and should prevent the protected action. Use a separate connection per thread. Records describe decisions, not proof that an operation executed.
 

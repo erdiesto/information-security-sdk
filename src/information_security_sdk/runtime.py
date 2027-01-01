@@ -60,7 +60,7 @@ def domain(value):
 def decide(principal: Principal, resource: Resource, access: Access, policy: RuntimePolicy):
     def deny(reason):
         return {"allowed": False, "reason": reason}
-    if not principal.tenant_id or not principal.subject_id or principal.tenant_id != resource.tenant_id:
+    if not principal.tenant_id or not principal.subject_id or not resource.resource_id or principal.tenant_id != resource.tenant_id:
         return deny("TENANT_MISMATCH")
     if resource.classification not in {"public", "internal", "confidential", "restricted"}:
         return deny("UNKNOWN_CLASSIFICATION")
@@ -87,7 +87,7 @@ def decide(principal: Principal, resource: Resource, access: Access, policy: Run
             return deny("DESTINATION_DENIED")
         if resource.classification == "restricted":
             return deny("RESTRICTED_EXPORT_DENIED")
-    if (sensitive and access.action == "export") or access.action == "transfer":
+    if (sensitive and access.action == "export") or access.action in {"transfer", "tool_call"}:
         if access.approval_verified is not True:
             return deny("APPROVAL_REQUIRED")
     return {"allowed": True, "reason": "POLICY_ALLOWED"}
