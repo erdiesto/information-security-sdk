@@ -7,6 +7,7 @@ from .agents import assess
 from .analysis import index_documents, retrieve, scan
 from .ai_lab import run_ai_lab
 from .protection import protect_me
+from .platform_checks import scan_platforms, grouped_report
 
 
 def read_json(path):
@@ -42,8 +43,16 @@ def main():
     exit_code = 0
     try:
         if args.command == "scan":
-            findings, warnings = scan(args.source)
-            result = {"findings": findings, "warnings": warnings}
+            checked = set()
+            findings, warnings = scan(args.source, checked)
+            mobile, mobile_warnings, mobile_checked = scan_platforms(args.source)
+            checked.update(mobile_checked)
+            if mobile_checked:
+                warnings = [w for w in warnings if w != "No supported source files were scanned"]
+            findings.extend(mobile)
+            warnings.extend(mobile_warnings)
+            result = {"findings": findings, "warnings": warnings,
+                      "report": grouped_report(findings, checked, warnings)}
             exit_code = 3 if warnings else 0
         elif args.command == "knowledge":
             chunks, warnings = index_documents(args.directory)

@@ -40,7 +40,7 @@ def files_under(root: Path, suffixes: set[str], warnings: list[str]):
                 warnings.append(f"File unreadable: {path.relative_to(root)}")
 
 
-def scan(root: Path):
+def scan(root: Path, checked=None):
     findings, warnings = [], []
     count = 0
     def add(rule, severity, path, line, message, remediation):
@@ -48,6 +48,8 @@ def scan(root: Path):
                              message=message, remediation=remediation, status="candidate"))
     for path, source in files_under(root, {".py", ".js", ".ts", ".jsx", ".tsx", ".mjs"}, warnings):
         count += 1
+        if checked is not None:
+            checked.add("BG003")
         for number, line in enumerate(source.splitlines(), 1):
             if re.search(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----", line):
                 add("BG003", "critical", path, number, "Private key marker found", "Remove the key and rotate it if real.")
@@ -57,6 +59,8 @@ def scan(root: Path):
             except SyntaxError as error:
                 warnings.append(f"Python parse failed: {path}:{error.lineno}")
                 continue
+            if checked is not None:
+                checked.update(("BG001", "BG002"))
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
                     continue
@@ -67,6 +71,8 @@ def scan(root: Path):
                     if name.startswith("subprocess."):
                         add("BG002", "high", path, node.lineno, "Shell execution enabled", "Use an argument list without a shell where possible.")
         else:
+            if checked is not None:
+                checked.add("BG004")
             for number, line in enumerate(source.splitlines(), 1):
                 if re.search(r"\b(?:eval\s*\(|new\s+Function\s*\()", line):
                     add("BG004", "high", path, number, "Possible dynamic JavaScript execution", "Review input provenance and replace dynamic execution.")
