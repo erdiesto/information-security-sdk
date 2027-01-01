@@ -42,5 +42,5 @@ def apply_reviews(root: Path, findings, policy, today=None):
         finding["fingerprint"] = fingerprint
         if fingerprint in approved:
             review = approved[fingerprint]
-            finding["status"] = "reviewed_false_positive"
+            finding["status"] = "review_claim_unverified"
             finding["review"] = {"reason": review["reason"], "expires": review["expires"]}

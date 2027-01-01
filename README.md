@@ -100,3 +100,9 @@ Apache License 2.0. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
 ## Banking and fintech
 
 The [fintech security guide](docs/fintech-security.md) covers TLS pinning evidence, transaction checks and expiring false-positive reviews. The `fintech-security` skill is available for Claude Code and Codex.
+
+## OWASP kapsamı
+
+[OWASP kapsam rehberi](docs/owasp-coverage.md) sürümlü ASVS, MASVS, WSTG ve MASTG kataloglarını, kanıt durumlarını ve sınırlı yerel HSTS doğrulamasını açıklar. Katalogdaki her madde otomatik test edilmiş sayılmaz.
+
+[Bilgi sızıntısı kontrolleri](docs/information-disclosure.md) iç hostname/IP, sistem kullanıcı bilgileri, hata izleri ve yetkisiz yanıtlardaki olası veri alanlarını değerlendirir.

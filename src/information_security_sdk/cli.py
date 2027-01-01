@@ -9,6 +9,7 @@ from .ai_lab import run_ai_lab
 from .protection import protect_me
 from .platform_checks import scan_platforms, grouped_report
 from .fintech import scan_fintech
+from .owasp_coverage import catalog
 
 
 def read_json(path):
@@ -40,6 +41,19 @@ def main():
     protect.add_argument("source", type=Path)
     protect.add_argument("--policy", type=Path, required=True)
     protect.add_argument("--knowledge", type=Path)
+    listing = commands.add_parser("owasp-catalog", help="List pinned OWASP requirements and test procedures")
+    listing.add_argument("--standard", choices=["ASVS", "MASVS", "WSTG", "MASTG"])
+    listing.add_argument("--id")
+    owasp = commands.add_parser("owasp-check", help="Run the explicit loopback HTTPS HSTS test and report OWASP coverage")
+    owasp.add_argument("source", type=Path)
+    owasp.add_argument("--policy", type=Path, required=True)
+    owasp.add_argument("--manifest", type=Path, required=True)
+    owasp.add_argument("--ca-file", type=Path, help="Trusted test CA PEM file")
+    disclosure = commands.add_parser("disclosure-check", help="Run an explicit local HTTPS disclosure sample")
+    disclosure.add_argument("source", type=Path)
+    disclosure.add_argument("--policy", type=Path, required=True)
+    disclosure.add_argument("--manifest", type=Path, required=True)
+    disclosure.add_argument("--ca-file", type=Path)
     args = parser.parse_args()
     exit_code = 0
     try:
@@ -65,6 +79,26 @@ def main():
             chunks, warnings = index_documents(args.directory)
             result = {"matches": retrieve(chunks, args.query), "warnings": warnings}
             exit_code = 3 if warnings else 0
+        elif args.command == "disclosure-check":
+            policy = read_json(args.policy)
+            if not isinstance(policy, dict):
+                raise ValueError("Policy must be a JSON object")
+            result = assess(args.source, None, policy, ca_file=args.ca_file,
+                            disclosure_manifest=read_json(args.manifest))
+            exit_code = 2 if result["decision"] == "BLOCKED" else 0
+        elif args.command == "owasp-catalog":
+            entries = catalog()["entries"]
+            result = {"entries": [e for e in entries if
+                      (not args.standard or e["standard"] == args.standard) and
+                      (not args.id or e["id"] == args.id)]}
+            if args.id and not result["entries"]:
+                raise ValueError("Unknown OWASP catalog ID")
+        elif args.command == "owasp-check":
+            policy = read_json(args.policy)
+            if not isinstance(policy, dict):
+                raise ValueError("Policy must be a JSON object")
+            result = assess(args.source, None, policy, hsts_manifest=read_json(args.manifest), ca_file=args.ca_file)
+            exit_code = 2 if result["decision"] == "BLOCKED" else 0
         elif args.command == "protect-me":
             result = protect_me(args.source, args.policy, args.knowledge)
             exit_code = 2 if result["decision"] == "BLOCKED" else 0
