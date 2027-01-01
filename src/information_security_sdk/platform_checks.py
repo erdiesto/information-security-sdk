@@ -28,6 +28,10 @@ GROUPS = (
     ("game_economy", "Game integrity", {
         "GAME001": "Unity local preference writes", "AUTHORITY": "Server-authoritative game state",
         "REPLAY": "Replay and duplicate rewards", "BOT": "Automation and abuse controls"}),
+    ("information_disclosure", "Information disclosure", {
+        "DISC001": "Potential host information returned", "DISC002": "Potential system user information returned",
+        "DISC101": "Internal addresses and hostnames in responses", "DISC102": "Paths and stack traces in responses",
+        "DISC103": "Potential user or credential fields in responses", "DISC104": "Versioned server banners"}),
     ("data_and_transport", "Data and transport", {
         "STORAGE": "Secure storage and backups", "TLS": "TLS and certificate validation",
         "FIN001": "Python TLS verification overrides", "FIN002": "JavaScript TLS verification overrides",
@@ -171,10 +175,9 @@ def grouped_report(findings, checked, warnings, observations=None):
         controls = []
         for rule, label in rules.items():
             matches = [f for f in findings if f["rule"] == rule]
-            active = [f for f in matches if f["status"] != "reviewed_false_positive"]
+            active = matches
             evidence = [o for o in observations if o["control"] == rule]
-            status = ("FINDINGS" if active else "REVIEWED_FALSE_POSITIVE" if matches else
-                      "STATIC_REFERENCE" if evidence else
+            status = ("FINDINGS" if active else "STATIC_REFERENCE" if evidence else
                       "NO_STATIC_REFERENCE_FOUND" if rule == "PINNING" and rule in checked else
                       "CHECKED_NO_FINDINGS" if rule in checked else "NOT_ASSESSED")
             controls.append(dict(id=rule, name=label, status=status, findings=matches, observations=evidence))

@@ -16,3 +16,9 @@ description: Handle /protectMe requests to assess an authorized local project wi
 Read `report.groups` from the SDK result. Present each relevant group with findings, rule IDs, locations, remediation and `NOT_ASSESSED` controls. Distinguish static candidates from verified runtime evidence. Root/jailbreak hints cannot establish device trust. For shipped artifacts or reverse engineering questions, use the reverse-engineering-resilience skill when available and disclose tool limits.
 
 For banking or fintech targets, also use the fintech-security skill when available. Report pinning evidence and reviewed false positives explicitly.
+
+## OWASP coverage
+
+Read `report.owasp.summary` and `report.owasp.entries`. Report tested scope and evidence separately from candidates and untested requirements. A policy assertion, a review note, a model answer or a static match cannot establish PASS. Report `unmet_owasp` when the gate blocks. Do not run active checks as part of this read-only skill.
+
+Report information disclosure candidates for internal addresses, hostnames, system user data, paths and stack traces. Public addresses and intended user responses alone do not establish a vulnerability. Never repeat sensitive values in the report.

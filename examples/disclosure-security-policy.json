@@ -1,0 +1,4 @@
+{
+  "block_rules": ["BG001", "BG002", "BG003", "BG004", "DISC001", "DISC002", "DISC101", "DISC102", "DISC103"],
+  "block_incomplete": true
+}

@@ -18,3 +18,6 @@ infosec-sdk-api = "information_security_sdk.api:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+information_security_sdk = ["data/*.json", "data/*.md"]

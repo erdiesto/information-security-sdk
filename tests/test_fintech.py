@@ -43,8 +43,9 @@ class FintechTests(unittest.TestCase):
                       "expires": (today + timedelta(days=1)).isoformat()}
             policy["false_positives"] = [review]
             result = assess(root, None, policy)
-            self.assertEqual(result["decision"], "PASSED")
-            self.assertEqual(control(result, "FIN001")["status"], "REVIEWED_FALSE_POSITIVE")
+            self.assertEqual(result["decision"], "BLOCKED")
+            self.assertEqual(result["findings"][0]["status"], "review_claim_unverified")
+            self.assertEqual(control(result, "FIN001")["status"], "FINDINGS")
             review["expires"] = (today - timedelta(days=1)).isoformat()
             self.assertEqual(assess(root, None, policy)["decision"], "BLOCKED")
             review["expires"] = (today + timedelta(days=1)).isoformat()

@@ -36,4 +36,4 @@ An approved policy may contain a `false_positives` list. Copy a finding's `finge
 }
 ```
 
-A matching review retains the finding as `reviewed_false_positive` and excludes it from blocking. Reviews expire after the stated UTC date. The fingerprint includes the rule, path, line, message and file content hash, so editing the file invalidates the review. Dynamic observations cannot be suppressed this way. Have the owner review exceptions and protect the policy and CI configuration from unapproved changes. Never use broad exceptions for production code.
+A matching review annotates the finding as `review_claim_unverified`. A reason or expiry alone never removes a blocking finding. The underlying rule must stop reproducing after a verified correction. Reviews expire after the stated UTC date. The fingerprint includes the rule, path, line, message and file content hash, so editing the file invalidates the review. Dynamic observations cannot be suppressed this way. Have the owner review exceptions and protect the policy and CI configuration from unapproved changes. Never use broad exceptions for production code.

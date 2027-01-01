@@ -12,6 +12,9 @@ Başlangıçta bir koordinatör ve beş uzman rol yeterli. Model kullanımını 
 
 ## Sonraki aşamalar
 
+- OWASP kapsam motorundan sonra SQL injection testlerini genişlet. WSTG-INPV-05 ile eşleştirilen, yetkili staging ortamında çalışan ve yanlış pozitifleri doğrulayan testler tasarla.
+- DDoS ve kaynak tüketimi riskleri için ayrı çalışma planla. Oran sınırları, kuyruklar, maliyet koruması, trafik filtreleme ve gözlemleme kontrollerini değerlendir. Yük testlerini yalnızca açık kapsam ve güvenli trafik sınırlarıyla yürüt.
+
 - Android ve iOS adaptörleri, sunucu tarafı platform attestation doğrulaması.
 - Yetkili staging ortamlarında kapsamlı dinamik testler ve iş akışı testleri.
 - Vektör arama seçeneği, dosya değişiklik izleme ve müşteri bazında erişim kontrolü.
