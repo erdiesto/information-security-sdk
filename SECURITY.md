@@ -1,7 +1,7 @@
-# Güvenlik politikası
+# Security policy
 
-Güvenlik açığını herkese açık issue veya PR içinde paylaşmayın. GitHub üzerinde Security → Report a vulnerability seçeneğini kullanın. Bu özellik depo sahibi tarafından etkinleştirilmelidir. Kullanılamıyorsa depo sahibinin GitHub profilindeki özel iletişim kanalını kullanın.
+Do not disclose vulnerabilities in public issues or pull requests. Use Security → Report a vulnerability on GitHub when private vulnerability reporting is enabled. Otherwise, use the repository owner's private contact channel on their GitHub profile.
 
-Etkilenen sürümü, yeniden üretim için gerekli en az bilgiyi ve olası etkiyi paylaşın. Gerçek müşteri verisi veya kimlik bilgisi göndermeyin.
+Include the affected version, minimal reproduction details and potential impact. Do not send real customer data or credentials.
 
-Güncel geliştirme sürümü ve son yayımlanan sürüm öncelikli olarak değerlendirilir. Düzeltme ve duyuru zamanlaması bulgunun etkisine göre belirlenir.
+The current development branch and latest release receive priority. Remediation and disclosure timing depend on the finding's impact.

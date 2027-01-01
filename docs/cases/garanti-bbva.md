@@ -26,13 +26,13 @@ Legal reporting summarizing the data breach notification states that a DLP contr
 
 Source [Kurt Gürler Partners, summary of March notifications](https://tr.linkedin.com/pulse/ki%C5%9Fisel-verilerin-korunmasi-alaninda-mart-ayinda-neler-oldu-hoomf)
 
-## Security lessons to evaluate
-
 ## 1 January 2027 social allegation
 
 A complaint posted on 1 January refers to social media claims that Garanti BBVA Türkiye customer information had been shared online. This is an unverified report of a claim. The specific alleged Ekşi entry and the underlying incident could not be independently verified in the sources reviewed. No AI involvement was established. Do not ingest alleged leaked customer data to investigate the claim.
 
 Source [Public complaint listing](https://www.sikayetvar.com/garanti-bbva)
+
+## Security lessons to evaluate
 
 - Availability monitoring and service-provider coordination for traffic disruptions.
 - Data access and outbound email controls, audit trails and investigation of repeated transfers.

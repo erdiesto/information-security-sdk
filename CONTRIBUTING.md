@@ -1,9 +1,14 @@
-# Katkı rehberi
+# Contributing
 
-Herkes issue açabilir, repoyu fork edebilir ve kendi branch'inden pull request gönderebilir. Ana repoya doğrudan yazma ve merge yetkisi proje sahibine aittir.
+Anyone can open an issue, fork the repository and submit a pull request from their fork. The project owner controls merges into the main repository.
 
-PR açıklamasında değişikliğin amacını, güvenlik etkisini ve doğrulama yöntemini belirtin. Güvenlik politikaları, ajan izinleri, CI ve yayımlama değişiklikleri özel inceleme gerektirir. Gerçek kimlik bilgileri veya müşteri verisi eklemeyin.
+Describe the change, its security impact and how you verified it. Security policies, agent permissions, CI and release changes require careful review. Never include real credentials or customer data.
 
-Yerelde Python 3.11 veya üstüyle `PYTHONPATH=src python -m information_security_sdk lab lab/cases.json` komutu lab senaryolarını değerlendirir. Bu senaryolardaki kaynak dosyalar yalnızca statik analiz girdisidir, çalıştırılmamalıdır.
+Run the local lab with Python 3.11 or later.
 
-Güvenlik açıklarını herkese açık issue yerine SECURITY.md'deki özel bildirim yoluyla iletin.
+```bash
+PYTHONPATH=src python -m information_security_sdk lab lab/cases.json
+PYTHONPATH=src python -m unittest discover -s tests
+```
+
+Lab fixtures are static-analysis inputs and should not be executed. Report vulnerabilities through the private channel described in [SECURITY.md](SECURITY.md).

@@ -17,6 +17,6 @@ Use a trusted identity or a carefully validated gateway-derived key. This limite
 
 The [release example policy](../examples/release-security-policy.json) blocks selected SQL, TLS, mobile and disclosure candidates. Review it for your release inputs. A protected CI or deployment job must enforce the CLI exit code. No deployment is automatically controlled by installing the SDK.
 
-## Bellek içi SQL laboratuvarı
+## In-memory SQL lab
 
-`infosec-sdk sql-lab` sabit sentetik kayıtlarla SQLite üzerinde dize birleştirme ve parametre bağlama davranışlarını karşılaştırır. Ağ bağlantısı kurmaz, hedef adres kabul etmez ve gerçek uygulama hakkında açık kararı vermez. Kaynak kod taramasındaki SQL001 ve SQL002 adayları ayrıca incelenmelidir.
+`infosec-sdk sql-lab` compares string interpolation and parameter binding in SQLite using fixed synthetic records. It makes no network requests, accepts no target and does not determine whether a real application is vulnerable. Review SQL001 and SQL002 source candidates separately.
