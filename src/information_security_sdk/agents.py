@@ -10,6 +10,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 from .analysis import scan, index_documents, retrieve
 from .platform_checks import scan_platforms, grouped_report
 from .game_checks import scan_games
+from .resilience_checks import scan_resilience
 from .game_coverage import game_coverage
 from .fintech import scan_fintech
 from .disclosure import scan_disclosure, run_disclosure_check
@@ -113,7 +114,8 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
            hsts_manifest=None, ca_file=None, disclosure_manifest=None):
     checked = set()
     findings, warnings = scan(source, checked)
-    observations = []
+    observations, resilience_warnings = scan_resilience(source)
+    warnings.extend(resilience_warnings)
     platform_findings, platform_warnings, platform_checked = scan_platforms(source, observations)
     checked.update(platform_checked)
     if platform_checked:

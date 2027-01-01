@@ -54,6 +54,12 @@ def render_report(result):
         lines += ["", f"### {cell(group['name'])}"]
         for control in group.get("controls", []):
             lines.append(f"- {cell(control['id'])} — {cell(control['name'])} — {cell(control['status'])}")
+            for observation in control.get("observations", []):
+                location = observation.get("path", "unknown")
+                if observation.get("line") is not None:
+                    location = f"{location}:{observation['line']}"
+                lines.append(f"  - {cell(location)} — {cell(observation.get('evidence', ''))} "
+                             f"({cell(observation.get('confidence', 'unknown'))})")
     if coverage:
         lines += ["", "## OWASP coverage", "",
                   "PASS and FAIL apply only to the executed profile and scope. CANDIDATE and NOT_TESTED require review."]

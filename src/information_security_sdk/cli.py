@@ -13,6 +13,7 @@ from .bounty_checks import run_bounty_checks, validate_scope
 from .protection import protect_me
 from .platform_checks import scan_platforms, grouped_report
 from .game_checks import scan_games
+from .resilience_checks import scan_resilience
 from .game_coverage import game_catalog
 from .fintech import scan_fintech
 from .owasp_coverage import catalog
@@ -78,7 +79,8 @@ def main():
         if args.command == "scan":
             checked = set()
             findings, warnings = scan(args.source, checked)
-            observations = []
+            observations, resilience_warnings = scan_resilience(args.source)
+            warnings.extend(resilience_warnings)
             mobile, mobile_warnings, mobile_checked = scan_platforms(args.source, observations)
             checked.update(mobile_checked)
             if mobile_checked:

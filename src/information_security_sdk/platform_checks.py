@@ -24,6 +24,9 @@ GROUPS = (
         "ROOT": "Root and jailbreak behavior", "ATTEST": "Server-verified attestation",
         "DEBUG": "Debugger and instrumentation resilience", "TAMPER": "Code and resource integrity",
         "RES001": "Android release minification setting",
+        "RES002": "Debugger detection reference", "RES003": "Signing verification reference",
+        "RES004": "Process tracing signal reference", "RES005": "Root or jailbreak artifact reference",
+        "RES006": "Loaded image inspection reference",
         "OBFUSCATION": "Release symbol and artifact exposure"}),
     ("game_economy", "Game integrity", {
         "GAME001": "Unity local preference writes",
