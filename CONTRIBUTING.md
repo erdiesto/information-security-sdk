@@ -4,6 +4,6 @@ Herkes issue açabilir, repoyu fork edebilir ve kendi branch'inden pull request 
 
 PR açıklamasında değişikliğin amacını, güvenlik etkisini ve doğrulama yöntemini belirtin. Güvenlik politikaları, ajan izinleri, CI ve yayımlama değişiklikleri özel inceleme gerektirir. Gerçek kimlik bilgileri veya müşteri verisi eklemeyin.
 
-Yerelde Python 3.11 veya üstüyle `PYTHONPATH=src python -m bilgi_guvenligi_sdk lab lab/cases.json` komutu lab senaryolarını değerlendirir. Bu senaryolardaki kaynak dosyalar yalnızca statik analiz girdisidir, çalıştırılmamalıdır.
+Yerelde Python 3.11 veya üstüyle `PYTHONPATH=src python -m information_security_sdk lab lab/cases.json` komutu lab senaryolarını değerlendirir. Bu senaryolardaki kaynak dosyalar yalnızca statik analiz girdisidir, çalıştırılmamalıdır.
 
 Güvenlik açıklarını herkese açık issue yerine SECURITY.md'deki özel bildirim yoluyla iletin.
