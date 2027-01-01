@@ -30,7 +30,13 @@ GROUPS = (
         "REPLAY": "Replay and duplicate rewards", "BOT": "Automation and abuse controls"}),
     ("data_and_transport", "Data and transport", {
         "STORAGE": "Secure storage and backups", "TLS": "TLS and certificate validation",
+        "FIN001": "Python TLS verification overrides", "FIN002": "JavaScript TLS verification overrides",
+        "PINNING": "Certificate or public key pinning evidence",
         "LINKS": "Deep links and platform entry points"}),
+    ("fintech", "Banking and fintech", {
+        "TX_AUTH": "Transaction-specific authorization", "TX_REPLAY": "Replay and idempotency",
+        "TX_LIMITS": "Limits and fraud controls", "SESSION": "Session and account isolation",
+        "AUDIT": "Financial audit trail", "PRIVACY": "Sensitive data minimization"}),
     ("ai_and_access", "AI and access controls", {
         "TENANT": "Tenant isolation", "TOOLS": "Agent tool permissions",
         "INJECTION": "Prompt injection and data boundaries"}),
@@ -58,7 +64,8 @@ def release_minification(source):
                 yield setting == "true", source.count("\n", 0, token.start()) + 1
 
 
-def scan_platforms(root: Path):
+def scan_platforms(root: Path, observations=None):
+    observations = observations if observations is not None else []
     root = root.resolve()
     findings, warnings, checked = [], [], set()
 
@@ -74,7 +81,7 @@ def scan_platforms(root: Path):
         dirs[:] = [d for d in dirs if d not in IGNORED and not (base / d).is_symlink()]
         for name in sorted(names):
             path = base / name
-            if name not in {"AndroidManifest.xml", "Info.plist", "build.gradle", "build.gradle.kts"} and path.suffix.lower() not in {".entitlements", ".cs"}:
+            if name not in {"AndroidManifest.xml", "Info.plist", "build.gradle", "build.gradle.kts", "network_security_config.xml"} and path.suffix.lower() not in {".entitlements", ".cs"}:
                 continue
             rel = path.relative_to(root).as_posix()
             if path.is_symlink():
@@ -111,13 +118,26 @@ def scan_platforms(root: Path):
                             add("MOB003", "medium", rel,
                                 f"Exported {component.tag} without an explicit permission",
                                 "Confirm intended public access and enforce authorization where needed.")
+                elif name == "network_security_config.xml":
+                    if b"<!DOCTYPE" in data.replace(b"\x00", b"").upper() or b"<!ENTITY" in data.replace(b"\x00", b"").upper():
+                        raise ValueError("DTD not supported")
+                    config = ET.fromstring(data)
+                    if config.tag != "network-security-config":
+                        raise ValueError("Invalid network security config")
+                    checked.add("PINNING")
+                    if config.find(".//pin-set") is not None:
+                        observations.append(dict(control="PINNING", path=rel, line=None,
+                            evidence="Android pin-set declaration", confidence="static_reference"))
                 elif name == "Info.plist" or path.suffix.lower() == ".entitlements":
                     obj = plistlib.loads(data)
                     if not isinstance(obj, dict):
                         raise ValueError("Expected a dictionary")
                     if name == "Info.plist":
-                        checked.add("MOB004")
+                        checked.update(("MOB004", "PINNING"))
                         ats = obj.get("NSAppTransportSecurity", {})
+                        if isinstance(ats, dict) and isinstance(ats.get("NSPinnedDomains"), dict) and ats["NSPinnedDomains"]:
+                            observations.append(dict(control="PINNING", path=rel, line=None,
+                                evidence="Apple NSPinnedDomains declaration", confidence="static_reference"))
                         if isinstance(ats, dict) and ats.get("NSAllowsArbitraryLoads") is True:
                             add("MOB004", "high", rel, "App Transport Security allows arbitrary loads",
                                 "Use HTTPS and narrowly scoped exceptions where necessary.")
@@ -144,16 +164,22 @@ def scan_platforms(root: Path):
     return findings, warnings, checked
 
 
-def grouped_report(findings, checked, warnings):
+def grouped_report(findings, checked, warnings, observations=None):
+    observations = observations or []
     groups = []
     for group_id, title, rules in GROUPS:
         controls = []
         for rule, label in rules.items():
             matches = [f for f in findings if f["rule"] == rule]
-            status = "FINDINGS" if matches else "CHECKED_NO_FINDINGS" if rule in checked else "NOT_ASSESSED"
-            controls.append(dict(id=rule, name=label, status=status, findings=matches))
+            active = [f for f in matches if f["status"] != "reviewed_false_positive"]
+            evidence = [o for o in observations if o["control"] == rule]
+            status = ("FINDINGS" if active else "REVIEWED_FALSE_POSITIVE" if matches else
+                      "STATIC_REFERENCE" if evidence else
+                      "NO_STATIC_REFERENCE_FOUND" if rule == "PINNING" and rule in checked else
+                      "CHECKED_NO_FINDINGS" if rule in checked else "NOT_ASSESSED")
+            controls.append(dict(id=rule, name=label, status=status, findings=matches, observations=evidence))
         groups.append(dict(id=group_id, name=title, controls=controls))
     known = {rule for _, _, rules in GROUPS for rule in rules}
     other = [f for f in findings if f["rule"] not in known]
     return dict(groups=groups, other_findings=other, coverage_warnings=warnings,
-                note="Static matches are candidates. Unassessed controls require separate evidence.")
+                note="Static matches are candidates. References do not prove runtime protection.")

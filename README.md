@@ -96,3 +96,7 @@ Buy Me a Coffee, GitHub Sponsors ve yatırımcı iletişim kanalı yol haritası
 ## Lisans
 
 Apache License 2.0. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
+
+## Banking and fintech
+
+The [fintech security guide](docs/fintech-security.md) covers TLS pinning evidence, transaction checks and expiring false-positive reviews. The `fintech-security` skill is available for Claude Code and Codex.

@@ -14,3 +14,5 @@ description: Handle /protectMe requests to assess an authorized local project wi
 ## Mobile and game reports
 
 Read `report.groups` from the SDK result. Present each relevant group with findings, rule IDs, locations, remediation and `NOT_ASSESSED` controls. Distinguish static candidates from verified runtime evidence. Root/jailbreak hints cannot establish device trust. For shipped artifacts or reverse engineering questions, use the reverse-engineering-resilience skill when available and disclose tool limits.
+
+For banking or fintech targets, also use the fintech-security skill when available. Report pinning evidence and reviewed false positives explicitly.

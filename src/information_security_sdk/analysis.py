@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-IGNORED = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build", ".infosec-sdk"}
+IGNORED = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build", ".build", ".gradle", ".swiftpm", ".infosec-sdk"}
 MAX_FILE = 1_000_000
 
 

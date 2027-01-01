@@ -1,0 +1,5 @@
+{
+  "block_rules": ["BG001", "BG002", "BG003", "BG004", "MOB001", "MOB002", "MOB004", "MOB005", "FIN001", "FIN002"],
+  "block_incomplete": true,
+  "false_positives": []
+}

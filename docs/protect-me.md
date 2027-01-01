@@ -33,3 +33,5 @@ ChatGPT and DeepSeek do not automatically install repository skills or register 
 ## Grouped reports
 
 The result includes `report.groups` with per-control evidence and coverage status. See [mobile and game resilience](mobile-game-resilience.md) for the implemented checks and the companion reverse engineering skill.
+
+For banking and fintech targets, see [fintech security](fintech-security.md) and the `fintech-security` skill. Reports retain reviewed false positives with their expiry and reason.
