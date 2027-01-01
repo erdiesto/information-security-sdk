@@ -4,10 +4,10 @@ Information Security Skill is an open-source, local-first collection of AI agent
 
 ## Install
 
-Download the Python wheel from the [GitHub release](https://github.com/erdiesto/information-security-skill/releases), then install it with `python -m pip install ./information_security_skill-0.1.0-py3-none-any.whl`. Python 3.11 or later is required.
+Download the Python wheel from the [GitHub release](https://github.com/erdiesto/information-security-skill/releases), then install it with `python -m pip install ./information_security_skill-0.2.0-py3-none-any.whl`. Python 3.11 or later is required.
 
 ```bash
-infosec-skill protect-me ./your-project --policy ./security-policy.json
+infosec-skill protect-me ./your-project --policy ./security-policy.json --format markdown
 ```
 
 Copy the desired `.agents/skills/` or `.claude/skills/` folders from the bundle into your authorized project. Claude Code also supports the included `/protectMe` command. Codex can invoke `$information-security-skill` or `$protect-me`. Configure the MCP server as described in [AI integration](ai-integration.md). GPT and DeepSeek hosts need their own tool registration.

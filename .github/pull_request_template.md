@@ -1,10 +1,10 @@
-## Değişiklik
+## Change
 
-## Güvenlik etkisi
+## Security impact
 
-## Doğrulama
+## Verification
 
-## Geriye uyumluluk
+## Compatibility
 
-- [ ] Değişiklik sır veya müşteri verisi içermiyor.
-- [ ] İlgili güvenlik kontrolleri ve dokümantasyon değerlendirildi.
+- [ ] This change contains no secrets or customer data.
+- [ ] Relevant security controls and documentation were reviewed.

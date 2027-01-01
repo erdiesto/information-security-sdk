@@ -1,120 +1,87 @@
 # Information Security Skill
 
-Open-source AI security skills for Claude Code, Codex and MCP hosts. Assess web, mobile and fintech applications with `/protectMe`, OWASP evidence reports and a local Python SDK.
+Open-source security assessment tools and AI agent skills for Claude Code, Codex and MCP-compatible clients. Review web, mobile, game and fintech source with `/protectMe`, a local Python CLI and evidence-based reports.
 
-[English overview and installation](docs/overview.md) · [Release notes](docs/releases/v0.1.0.md) · [SEO and GEO](docs/seo-geo-strategy.md)
+[Installation and overview](docs/overview.md) · [v0.2.0 release notes](docs/releases/v0.2.0.md) · [AI integration](docs/ai-integration.md)
 
-AI destekli tehditleri ve AI uygulamalarındaki güvenlik sorunlarını değerlendirmeye yönelik açık kaynak, yerel öncelikli bir güvenlik platformunun ilk sürümü.
+## Quick start
 
-## Hızlı başlangıç
-
-Python 3.11 veya üstü gerekir. Depo kökünde aşağıdaki komutları kullanın.
+Requires Python 3.11 or later.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-infosec-skill scan examples/demo/app
-infosec-sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
-infosec-sdk lab lab/cases.json
+infosec-skill protect-me examples/demo/app --policy security-policy.json --format markdown
 ```
 
-Kurulum yapmadan `PYTHONPATH=src python -m information_security_sdk` ile de komutları çalıştırabilirsiniz. Windows'ta ortam değişkeni ve sanal ortam etkinleştirme komutları farklıdır.
+On Windows, activate the virtual environment using the appropriate shell command. Without installation, run `PYTHONPATH=src python -m information_security_sdk` from the repository root. The `infosec-sdk` command remains supported.
 
-`assess` başarılı değerlendirmede 0, politika engelinde 2, geçersiz girdi veya çalışma hatasında 3 döndürür. Bir tarama sonucu uygulamanın güvenli olduğunu garanti etmez.
+## What can it review?
 
-## Yerel dinamik kontrol
+- **Web and API source** — selected injection, TLS, disclosure and access-control indicators.
+- **Mobile** — Android and iOS configuration, signing and debugger references, and local device signals.
+- **Games** — Godot, Unity and Unreal source indicators, plus a review catalog for server authority, economy and content delivery.
+- **Fintech** — transaction, session and sensitive-data review topics.
+- **AI applications** — local synthetic evaluations and tool-permission review topics.
+- **OWASP** — versioned ASVS, MASVS, WSTG and MASTG catalogs with evidence and untested-control statuses.
 
-İlk terminalde örnek sunucuyu başlatın.
+Static matches are candidates. A policy decision covers only configured rules. The SDK does not certify security, detect every reverse engineering attempt or replace server-side verification.
+
+## Reports and local labs
 
 ```bash
-python examples/demo/server.py
+infosec-skill protect-me ./your-project --policy ./security-policy.json --format markdown
+infosec-skill game-catalog
+infosec-skill sql-lab
+infosec-skill pentest-lab
 ```
 
-İkinci terminalde yalnızca bu yerel test ortamını değerlendirin.
+The default `protect-me` output is JSON. Exit code 2 indicates a blocked policy decision, and 3 indicates an input or execution error. See [detailed reports](docs/reporting-and-feedback.md), [OWASP coverage](docs/owasp-coverage.md) and [offline penetration-testing exercises](docs/pentest-lab.md).
+
+## Local dynamic and AI checks
+
+Start the demo server in one terminal with `python examples/demo/server.py`. In another terminal, run the bounded loopback checks.
 
 ```bash
 infosec-sdk assess examples/demo/app --policy security-policy.json \
   --probe-manifest examples/demo/probes.json --base-url http://127.0.0.1:8765
 ```
 
-Manifest, beklenen HTTP durum kodlarını tanımlar. Bu sürüm yalnızca loopback adreslerine GET isteği gönderir. Hedefin size ait veya yetkilendirilmiş olduğundan emin olun. Lab içindeki hatalı örnekler çalıştırılmak için değildir.
-
-## Yerel AI güvenlik laboratuvarı
-
-Yetkili yerel model sunucusunda sentetik işaretleyici sızıntısını değerlendirmek için aşağıdaki komutu kullanın.
+For an authorized local model server with an OpenAI-compatible endpoint, run the synthetic AI lab.
 
 ```bash
 infosec-sdk ai-lab --llm-url http://127.0.0.1:11434/v1/chat/completions --model local-model
 ```
 
-Üç senaryo doğrudan talimat değişikliği, doküman içi talimat ve getirilen bağlamı kapsar. Komut gerçek sır kullanmaz. Tam işaretleyici sızıntısında 2, bağlantı veya biçim hatasında 3 döndürür. Başarılı sonuç tüm prompt injection risklerinin giderildiğini göstermez. Model yanıtları kaydedilmez. Model sunucusunun veri işleme ayarlarını ayrıca kontrol edin.
+The lab uses synthetic markers. Review the model server's data handling settings. Passing these scenarios does not establish protection against all prompt injection.
 
-## Bilgi dizini ve politika
+## Knowledge and policy
 
-Kendi Markdown veya metin dosyalarınızı bir dizine koyup `--knowledge ./security-knowledge` ile bağlayın. Bilgi her çalıştırmada yeniden okunur. Yerel sözcük tabanlı getirme ve kaynak konumları desteklenir. Sürekli dosya izleme ve vektör veritabanı yol haritasındadır.
+Use `--knowledge ./security-knowledge` with a directory of authorized Markdown or text files. The SDK rereads the files on each run and retrieves relevant excerpts using local text matching. The `block_rules` list in `security-policy.json` selects blocking rules. Review candidate findings for false positives and connect the CI decision to your deployment controls separately.
 
-`security-policy.json` içindeki `block_rules` engellenecek kural kimliklerini belirler. Statik bulgular adaydır ve yanlış pozitif olabilir. Politikayı gerçek uygulamanızın risklerine göre inceleyin. `block_incomplete` eksik taramanın geçmesini önler. CI kontrolünü dağıtım yetkisine ayrıca bağlamanız gerekir.
+## Claude Code, Codex and MCP
 
-## Web SDK
+Copy the relevant `.claude/skills/` or `.agents/skills/` directories into your authorized project. Claude Code includes the `/protectMe` command. Codex can use `$information-security-skill` or `$protect-me`. For GPT or DeepSeek hosts, configure an MCP client or tool adapter as described in the [integration guide](docs/ai-integration.md).
 
-`packages/web` tarayıcı olay istemcisidir. Paketi uygulamanıza yerel bağımlılık olarak ekleyip şu şekilde kullanabilirsiniz.
+## Mobile, game and web integrations
 
-```javascript
-import { createSecurityClient } from "@information-security/web";
+The repository includes Android and iOS signal collectors and a browser event client in `packages/`. Client signals can be forged. Verify attestation and authorization on the server before sensitive actions. See [mobile resilience](docs/mobile-game-resilience.md), [game security](docs/game-security.md) and [fintech security](docs/fintech-security.md).
 
-const security = createSecurityClient({ endpoint: "/security/events" });
-await security.report("auth_failed");
-```
+The web client can report a limited set of events to a same-origin endpoint. Implement authentication, CSRF protection, validation and rate limits on your server. The package is not published to npm.
 
-`/security/events` alıcısını kendi backend'inizde uygulayın. Kimlik doğrulama, CSRF koruması, giriş doğrulaması ve hız sınırı ekleyin. Tarayıcı olayları güvenilir yetki kanıtı değildir. Paket henüz npm üzerinde yayımlanmadı. Android ve iOS sinyal toplayıcıları ile sınırları [mobil ve oyun rehberinde](docs/mobile-game-resilience.md) açıklanır.
+## Authorized testing
 
-## Mobil, oyun ve reverse engineering
+Local labs use synthetic data. The explicit [published bounty scope profile](docs/bounty-scope.md) performs a small number of public HTTPS header checks when a current program permits them. A public website alone does not authorize testing. The SDK never automatically probes production from `protect-me`.
 
-`/protectMe` raporu kontrolleri gruplar. Android/iOS yapılandırmaları, root/jailbreak sinyalleri, release minification ve oyun bütünlüğü için kapsam ve eksik kanıt durumları [mobil ve oyun rehberinde](docs/mobile-game-resilience.md) açıklanır. `reverse-engineering-resilience` skill'i Claude Code ve Codex için bulunur.
+See [query safety and availability](docs/query-and-availability.md) and [information disclosure](docs/information-disclosure.md) for additional limits.
 
-## Claude Code, Codex ve DeepSeek
+## Architecture and project
 
-`/protectMe` için SDK, CLI ve MCP girişleri bulunur. Claude Code komutu ve Codex skill'i dahildir. GPT ve DeepSeek için uygulama tarafında araç bağlantısı gerekir. [Protect Me entegrasyonu](docs/protect-me.md)
+[Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Repository protection](docs/repository-security.md) · [SEO and GEO](docs/seo-geo-strategy.md)
 
-Sunucuda veri erişimi, dışa aktarım, AI araç yetkileri ve denetim kayıtları için [runtime kontrolleri](docs/runtime-security.md) kullanılabilir.
+Contributions are welcome through forks and pull requests. See [Contributing](CONTRIBUTING.md) and [Security policy](SECURITY.md) for private vulnerability reporting. Sponsorship options remain planned until verified accounts are available.
 
-SEO ve GEO değerlendirmesi için `skills/seo-geo/` skill'i sağlanır. [Google arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+## License
 
-Ortak skill `skills/information-security/SKILL.md` içindedir. Claude Code ve Codex için `.claude/skills/` ve `.agents/skills/` kopyaları bulunur. `infosec-sdk-mcp` salt okunur MCP araçları sunar. DeepSeek kullanan istemcide MCP veya araç çağrısı desteği gerekir. Kurulum ve sınırlar [AI entegrasyon rehberinde](docs/ai-integration.md) açıklanır.
-
-## AI Lab ve CI/CD
-
-Altı mantıksal rol bulunur. Koordinasyon, statik analiz, dinamik kontrol, bilgi getirme, isteğe bağlı model açıklaması ve politika kararı. Model önerileri dağıtım kararını değiştiremez. GitHub Actions lab senaryolarını değerlendirir ve örnek uygulamayı politikaya göre kontrol eder. Manuel release akışı paket çıktısı oluşturur. Üretim dağıtımı için ayrı koruma gerekir.
-
-[Mimari](docs/architecture.md) · [Yol haritası](docs/roadmap.md) · [Repo koruma ayarları](docs/repository-security.md)
-
-## Katkı ve destek
-
-Herkes fork ve pull request gönderebilir. Merge yetkisi proje sahibine aittir. [Katkı rehberi](CONTRIBUTING.md) ve [güvenlik politikası](SECURITY.md) bağlantılarını okuyun.
-
-Buy Me a Coffee, GitHub Sponsors ve yatırımcı iletişim kanalı yol haritasındadır. Onaylanmış hesap ve bağlantılar hazır olduğunda sponsor düğmeleri etkinleştirilecektir.
-
-## Lisans
-
-Apache License 2.0. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
-
-## Banking and fintech
-
-The [fintech security guide](docs/fintech-security.md) covers TLS pinning evidence, transaction checks and expiring false-positive reviews. The `fintech-security` skill is available for Claude Code and Codex.
-
-## OWASP kapsamı
-
-[OWASP kapsam rehberi](docs/owasp-coverage.md) sürümlü ASVS, MASVS, WSTG ve MASTG kataloglarını, kanıt durumlarını ve sınırlı yerel HSTS doğrulamasını açıklar. Katalogdaki her madde otomatik test edilmiş sayılmaz.
-
-[Bilgi sızıntısı kontrolleri](docs/information-disclosure.md) iç hostname/IP, sistem kullanıcı bilgileri, hata izleri ve yetkisiz yanıtlardaki olası veri alanlarını değerlendirir.
-
-## İlk sürüm
-
-[v0.1.0 sürüm notları](docs/releases/v0.1.0.md) kurulum varlıklarını ve kapsam sınırlarını açıklar. SQL injection adayları ve uygulama düzeyinde hız sınırı için [sorgu ve erişilebilirlik rehberine](docs/query-and-availability.md) bakın.
-
-[Offline penetration-testing exercises](docs/pentest-lab.md) — `infosec-sdk pentest-lab`.
-
-[Detailed reports and feedback](docs/reporting-and-feedback.md)
-
-[Game security review](docs/game-security.md) · [Published bounty scope](docs/bounty-scope.md)
+Apache License 2.0. See [LICENSE](LICENSE).

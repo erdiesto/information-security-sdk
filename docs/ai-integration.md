@@ -1,18 +1,18 @@
-# AI araçlarıyla entegrasyon
+# AI client integration
 
-Skill'in ortak kaynağı `skills/information-security/SKILL.md` dosyasıdır. Claude Code için `.claude/skills/information-security/`, Codex için `.agents/skills/information-security/` kopyaları sağlanır. Kullanılan aracın proje veya kullanıcı skill dizinine kopyalayın. Değişikliklerde üç kopyayı birlikte güncelleyin.
+The shared skill is `skills/information-security/SKILL.md`. Claude Code and Codex copies live under `.claude/skills/information-security/` and `.agents/skills/information-security/`. Keep all copies synchronized.
 
-MCP sunucusu stdio üzerinden `security_scan`, `security_assess` ve `security_knowledge` araçlarını sunar. `INFOSEC_SDK_WORKSPACE` yetkili proje dizinine ayarlanmalıdır. Sunucu yalnızca bu dizindeki yolları kabul eder. Değişiklik, merge veya deploy aracı sunmaz. Bilgi araması belge parçalarını döndürebilir. Hassas verileri modele göndermeden önce sağlayıcının veri politikasını inceleyin.
+The stdio MCP server exposes read-only `protect_me`, `security_scan`, `security_assess` and `security_knowledge` tools. Set `INFOSEC_SDK_WORKSPACE` to the authorized project directory. Paths must remain within that workspace. The server does not offer merge or deployment tools.
 
-Python paketini kurduktan sonra sunucuyu `infosec-sdk-mcp` ile başlatın. `security_assess` çalışma alanının kökünde `security-policy.json` bekler.
+Install the Python package and start the server with `infosec-sdk-mcp`. The assessment tool expects `security-policy.json` at the workspace root. Review provider data policies before sending findings or retrieved text to an AI host.
 
 ## Claude Code
 
-Kurulu MCP istemcisinde stdio sunucusu olarak `infosec-sdk-mcp` ekleyin ve `INFOSEC_SDK_WORKSPACE` değişkenini mutlak proje yoluna ayarlayın. Skill dizinini hedef projenin `.claude/skills/` dizinine kopyalayın.
+Register `infosec-sdk-mcp` as a stdio MCP server and set `INFOSEC_SDK_WORKSPACE` to the absolute project path. Copy the desired skill folders to the project's `.claude/skills/` directory.
 
 ## Codex
 
-Skill dizinini hedef projenin `.agents/skills/` dizinine kopyalayın. Codex MCP yapılandırmasına aşağıdaki örneğe göre sunucuyu ekleyin. Yolu kendi projenizin mutlak yoluyla değiştirin.
+Copy the desired skill folders to `.agents/skills/` and configure the MCP server. Replace the example path with the authorized project path.
 
 ```toml
 [mcp_servers.infosec-sdk]
@@ -22,14 +22,14 @@ command = "infosec-sdk-mcp"
 INFOSEC_SDK_WORKSPACE = "/absolute/path/to/project"
 ```
 
-## DeepSeek ve diğer modeller
+## DeepSeek and other hosts
 
-DeepSeek modelini kullanan uygulamada MCP destekleyen bir istemci veya kendi araç yönlendiriciniz gerekir. Modelin kullandığı ortam skill biçimini destekliyorsa ortak `SKILL.md` içeriğini yükleyin. Aksi halde ilgili yönergeleri uygulamanın talimatlarına ekleyin ve MCP araçlarını istemci tarafında bağlayın. DeepSeek için evrensel bir yerel skill kurulum yolu varsayılmıyor.
+Use an MCP-capable client or a tool adapter in the application hosting the model. Load the skill instructions if the host supports them. DeepSeek does not have a universal local skill installation path.
 
-İsteğe bağlı model açıklaması için yalnızca loopback HTTP üzerindeki OpenAI uyumlu chat completions sunucusu desteklenir. Örneğin yerel sunucunuzun model adını kullanarak aşağıdaki seçenekleri ekleyebilirsiniz.
+The optional model explanation supports an OpenAI-compatible chat completions endpoint on loopback HTTP.
 
 ```bash
 infosec-sdk assess ./src --policy security-policy.json --llm-url http://127.0.0.1:11434/v1/chat/completions --model local-model
 ```
 
-Bu bağlantı yalnızca özet bulguları ve belge kaynak konumlarını gönderir. Uzak DeepSeek API bağlantısı bu sürümde yapılandırılmamıştır.
+Only finding summaries and reference locations are sent to that endpoint. Remote DeepSeek API integration is not configured by this command.

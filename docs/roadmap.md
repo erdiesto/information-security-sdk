@@ -1,28 +1,26 @@
-# AI Lab ve DevOps yol haritası
+# AI Lab and DevOps roadmap
 
-Başlangıçta bir koordinatör ve beş uzman rol yeterli. Model kullanımını yalnızca yorumlama gereken görevlerde açın. Ayrı ajan süreçlerine geçişi ölçülen ihtiyaçla belirleyin.
+Start with one coordinator and five logical specialist roles. Use a model only where explanation is useful. Introduce separate agent processes when measurements justify them.
 
-## Tamamlanan ilk kapsam
+## Current scope
 
-- Yerel statik kurallar, sınırlı dinamik kontrol, metin getirme ve isteğe bağlı yerel model açıklaması.
-- Yapılandırılabilir politika kararı ve örnek güvenlik senaryolarını değerlendiren lab komutu.
-- Web olay SDK'sı, Python CLI ve AI skill.
-- Yerel model için sentetik işaretleyici kullanan üç AI güvenlik senaryosu. Bu kontroller isteğe bağlıdır ve geniş kapsamlı AI güvenlik değerlendirmesi gereksinimini karşılamaz.
-- GitHub Actions güvenlik akışı ve sahibin başlatabildiği paket oluşturma akışı.
+- Local static rules, bounded dynamic checks, text retrieval and optional local model explanations.
+- Configurable policy decisions, synthetic security labs and detailed reports.
+- Web event client, Python CLI and AI agent skills.
+- Three synthetic local model scenarios. These do not establish comprehensive AI security.
+- GitHub Actions security CI and owner-triggered release packaging.
+- Game security source indicators, local mobile integrity hints and explicit public bounty header checks.
 
-## Sonraki aşamalar
+## Next
 
-- Statik SQL injection adayları eklendi. Dinamik SQL injection testlerini genişlet. WSTG-INPV-05 ile eşleştirilen, yetkili staging ortamında çalışan ve yanlış pozitifleri doğrulayan testler tasarla.
-- Yerel hız sınırı yardımcısı eklendi. DDoS ve kaynak tüketimi riskleri için ayrı çalışma planla. Oran sınırları, kuyruklar, maliyet koruması, trafik filtreleme ve gözlemleme kontrollerini değerlendir. Yük testlerini yalnızca açık kapsam ve güvenli trafik sınırlarıyla yürüt.
+- Expand authorized staging validation for SQL injection, business logic and other OWASP controls.
+- Extend resource-consumption and availability review with bounded test plans.
+- Add provider-verified platform attestation adapters and request binding.
+- Evaluate vector retrieval, change tracking and tenant-level access control.
+- Add signed provenance, SBOM and build-digest verification.
+- Improve measurement sets and false-positive tracking.
+- Enable verified sponsorship links and an investor contact channel when available.
 
-- Android ve iOS adaptörleri, sunucu tarafı platform attestation doğrulaması.
-- Yetkili staging ortamlarında kapsamlı dinamik testler ve iş akışı testleri.
-- Vektör arama seçeneği, dosya değişiklik izleme ve müşteri bazında erişim kontrolü.
-- Kaynak kod değişiklikleriyle ilişkilendirilmiş doğrulama ve kontrollü düzeltme taslakları.
-- Dağıtım ortamında build özeti doğrulama, imzalı paketler ve SBOM.
-- Güvenlik kontrollerini gerçek projelerde değerlendirmek için ölçüm setleri ve yanlış pozitif takibi.
-- Buy Me a Coffee ve GitHub Sponsors hesapları, yatırımcı iletişim sayfası.
+## Release management
 
-## Sürüm yönetimi
-
-Pull request güvenlik CI akışından geçer. `main` korumasında `security-ci` zorunlu olmalı. Release iş akışı sahibin `main` üzerinde manuel başlatmasıyla paket üretir. GitHub ortam koruması ayrıca yapılandırılmalıdır. İlk akış paketleri workflow çıktısına yükler, otomatik yayın veya üretim deploy yapmaz.
+Pull requests pass security CI. Protect `main` with the required check. The owner can manually start the release workflow on `main` to build artifacts. Configure GitHub environment protection separately. Workflow artifacts do not automatically publish a release or deploy to production.

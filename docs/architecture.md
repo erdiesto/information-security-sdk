@@ -1,17 +1,15 @@
-# Mimari
+# Architecture
 
-İlk sürüm yerel çalışır. Altı mantıksal rol vardır. Statik analiz, dinamik kontrol, bilgi getirme, model destekli açıklama, politika ve koordinasyon. Roller ayrı süreçler veya bağımsız LLM çağrıları olmak zorunda değildir.
+The SDK runs locally. Six logical roles cover coordination, static analysis, dynamic checks, knowledge retrieval, optional model explanation and policy decisions. They do not require separate processes or independent model calls.
 
-Statik analiz Python AST ve sınırlı JavaScript/TypeScript örüntüleri kullanır. Bulgular adaydır. JavaScript örüntüleri yorumları da eşleyebilir. Analiz tüm veri akışını veya iş mantığını doğrulamaz.
+Static analysis uses Python ASTs and bounded JavaScript, TypeScript and other source patterns. Findings are candidates. Patterns may match comments and do not prove complete data flow or business logic.
 
-Bilgi getirme, izin verilen dizinden Markdown ve metin parçalarını yerel olarak sıralar. Her çalıştırmada dizin yeniden okunur. Bu sürüm vektör veritabanı, sürekli çalışan dosya izleyicisi veya model eğitimi içermez. `knowledge` komutu içerik döndürebilir, çıktıyı hassas kabul edin.
+Knowledge retrieval ranks Markdown and text from an authorized directory. It rereads the directory on each run. The SDK does not currently train models or run a continuous file watcher. Treat knowledge output as potentially sensitive.
 
-Dinamik kontroller açıkça verilen manifest ile yalnızca HTTP loopback adreslerine GET isteği yapar. Yönlendirme ve proxy kullanılmaz. Bu kontroller tam bir DAST tarayıcısı değildir. GET uç noktalarının yan etkisiz olması hedef uygulamanın sorumluluğundadır.
+Explicit local dynamic profiles use loopback addresses. The separate public bounty header profile requires operator confirmation of a published scope. It does not follow redirects or send attack payloads. GET endpoints can have side effects, so verify the program's rules and target behavior first.
 
-İsteğe bağlı yerel model yalnızca bulgu özetleri ve kaynak konumlarını alır. Modelin kendi araç yetkisi yoktur. Model sunucusunun kendi veri işleme ayarlarını ayrıca kontrol edin. Model çıktısı politika kararını değiştiremez.
+The optional local model receives finding summaries and reference locations. It has no tool authority and cannot change the deterministic policy decision. Review the model server's data handling settings.
 
-Politika motoru yapılandırılmış kural kimlikleriyle engeller. Bu sürümde statik adayların otomatik engellenmesi muhafazakâr bir tercihtir ve yanlış pozitif oluşturabilir. Üretim öncesi insan incelemesi ve uygulamaya özel politika gerekir. Eksik tarama, `block_incomplete` açıkken engellenir.
+The policy engine blocks configured rule IDs. Static candidates can create false positives. With `block_incomplete` enabled, assessment warnings can block the gate. Review policies for the actual release scope.
 
-CI işinin başarılı olması dağıtımın kendiliğinden korunduğu anlamına gelmez. Zorunlu durum kontrolü ve dağıtım kimlik bilgileri üzerinde ayrı koruma kurulmalıdır. Build özeti doğrulama ve imzalı provenance sonraki sürüm hedefidir.
-
-Web SDK olayları güvenilmeyen istemci sinyalleridir. Alıcı endpoint kimlik doğrulama, CSRF, hız sınırı ve veri doğrulama uygulamalıdır. Bu sinyallerle tek başına yetki verilmez.
+A successful CI job does not automatically protect deployment. Configure required status checks and protect deployment credentials separately. Browser events are untrusted client signals. Authenticate and validate the receiving endpoint and apply CSRF and rate controls.
