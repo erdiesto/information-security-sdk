@@ -16,6 +16,8 @@ HSTS_ASVS = "ASVS:5.0.0:V3.4.1"
 
 # A static hit suggests review of a requirement. It never verifies the requirement.
 STATIC_MAP = {
+    "SQL001": ("ASVS:5.0.0:V1.2.4", "WSTG:4.2:WSTG-INPV-05"),
+    "SQL002": ("ASVS:5.0.0:V1.2.4", "WSTG:4.2:WSTG-INPV-05"),
     "DISC001": ("ASVS:5.0.0:V16.5.1",),
     "DISC002": ("ASVS:5.0.0:V16.5.1",),
     "DISC101": ("WSTG:4.2:WSTG-INFO-05",),

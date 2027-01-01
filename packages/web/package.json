@@ -2,7 +2,7 @@
   "name": "@information-security/web",
   "version": "0.1.0",
   "type": "module",
-  "description": "Browser security event integration for Information Security SDK",
+  "description": "Browser security event integration for Information Security Skill",
   "exports": "./index.js",
   "license": "Apache-2.0",
   "files": ["index.js", "index.d.ts"]

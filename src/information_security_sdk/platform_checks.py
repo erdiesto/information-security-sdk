@@ -28,6 +28,8 @@ GROUPS = (
     ("game_economy", "Game integrity", {
         "GAME001": "Unity local preference writes", "AUTHORITY": "Server-authoritative game state",
         "REPLAY": "Replay and duplicate rewards", "BOT": "Automation and abuse controls"}),
+    ("query_security", "Database query security", {
+        "SQL001": "Python dynamic SQL construction", "SQL002": "JavaScript SQL interpolation"}),
     ("information_disclosure", "Information disclosure", {
         "DISC001": "Potential host information returned", "DISC002": "Potential system user information returned",
         "DISC101": "Internal addresses and hostnames in responses", "DISC102": "Paths and stack traces in responses",

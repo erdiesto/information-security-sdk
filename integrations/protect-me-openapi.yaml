@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Information Security SDK Protect Me
+  title: Information Security Skill Protect Me
   version: 0.1.0
   description: Read-only assessment adapter. Replace the server URL with your authenticated HTTPS gateway.
 servers:
