@@ -23,13 +23,13 @@ jobs:
         run: python -m compileall -q src
       - name: Check skill copies
         run: |
-          cmp skills/bilgi-guvenligi/SKILL.md .claude/skills/bilgi-guvenligi/SKILL.md
-          cmp skills/bilgi-guvenligi/SKILL.md .agents/skills/bilgi-guvenligi/SKILL.md
+          cmp skills/information-security/SKILL.md .claude/skills/information-security/SKILL.md
+          cmp skills/information-security/SKILL.md .agents/skills/information-security/SKILL.md
       - name: Evaluate lab fixtures
         env:
           PYTHONPATH: src
-        run: python -m bilgi_guvenligi_sdk lab lab/cases.json
+        run: python -m information_security_sdk lab lab/cases.json
       - name: Assess demo against policy
         env:
           PYTHONPATH: src
-        run: python -m bilgi_guvenligi_sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
+        run: python -m information_security_sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json

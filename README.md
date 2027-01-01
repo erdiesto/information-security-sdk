@@ -1,4 +1,4 @@
-# Bilgi Güvenliği SDK
+# Information Security SDK
 
 AI destekli tehditleri ve AI uygulamalarındaki güvenlik sorunlarını değerlendirmeye yönelik açık kaynak, yerel öncelikli bir güvenlik platformunun ilk sürümü.
 
@@ -10,12 +10,12 @@ Python 3.11 veya üstü gerekir. Depo kökünde aşağıdaki komutları kullanı
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-bgsec scan examples/demo/app
-bgsec assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
-bgsec lab lab/cases.json
+infosec-sdk scan examples/demo/app
+infosec-sdk assess examples/demo/app --knowledge examples/demo/security-knowledge --policy security-policy.json
+infosec-sdk lab lab/cases.json
 ```
 
-Kurulum yapmadan `PYTHONPATH=src python -m bilgi_guvenligi_sdk` ile de komutları çalıştırabilirsiniz. Windows'ta ortam değişkeni ve sanal ortam etkinleştirme komutları farklıdır.
+Kurulum yapmadan `PYTHONPATH=src python -m information_security_sdk` ile de komutları çalıştırabilirsiniz. Windows'ta ortam değişkeni ve sanal ortam etkinleştirme komutları farklıdır.
 
 `assess` başarılı değerlendirmede 0, politika engelinde 2, geçersiz girdi veya çalışma hatasında 3 döndürür. Bir tarama sonucu uygulamanın güvenli olduğunu garanti etmez.
 
@@ -30,7 +30,7 @@ python examples/demo/server.py
 İkinci terminalde yalnızca bu yerel test ortamını değerlendirin.
 
 ```bash
-bgsec assess examples/demo/app --policy security-policy.json \
+infosec-sdk assess examples/demo/app --policy security-policy.json \
   --probe-manifest examples/demo/probes.json --base-url http://127.0.0.1:8765
 ```
 
@@ -41,7 +41,7 @@ Manifest, beklenen HTTP durum kodlarını tanımlar. Bu sürüm yalnızca loopba
 Yetkili yerel model sunucusunda sentetik işaretleyici sızıntısını değerlendirmek için aşağıdaki komutu kullanın.
 
 ```bash
-bgsec ai-lab --llm-url http://127.0.0.1:11434/v1/chat/completions --model local-model
+infosec-sdk ai-lab --llm-url http://127.0.0.1:11434/v1/chat/completions --model local-model
 ```
 
 Üç senaryo doğrudan talimat değişikliği, doküman içi talimat ve getirilen bağlamı kapsar. Komut gerçek sır kullanmaz. Tam işaretleyici sızıntısında 2, bağlantı veya biçim hatasında 3 döndürür. Başarılı sonuç tüm prompt injection risklerinin giderildiğini göstermez. Model yanıtları kaydedilmez. Model sunucusunun veri işleme ayarlarını ayrıca kontrol edin.
@@ -57,7 +57,7 @@ Kendi Markdown veya metin dosyalarınızı bir dizine koyup `--knowledge ./secur
 `packages/web` tarayıcı olay istemcisidir. Paketi uygulamanıza yerel bağımlılık olarak ekleyip şu şekilde kullanabilirsiniz.
 
 ```javascript
-import { createSecurityClient } from "@bilgi-guvenligi/web";
+import { createSecurityClient } from "@information-security/web";
 
 const security = createSecurityClient({ endpoint: "/security/events" });
 await security.report("auth_failed");
@@ -67,7 +67,7 @@ await security.report("auth_failed");
 
 ## Claude Code, Codex ve DeepSeek
 
-Ortak skill `skills/bilgi-guvenligi/SKILL.md` içindedir. Claude Code ve Codex için `.claude/skills/` ve `.agents/skills/` kopyaları bulunur. `bgsec-mcp` salt okunur MCP araçları sunar. DeepSeek kullanan istemcide MCP veya araç çağrısı desteği gerekir. Kurulum ve sınırlar [AI entegrasyon rehberinde](docs/ai-integration.md) açıklanır.
+Ortak skill `skills/information-security/SKILL.md` içindedir. Claude Code ve Codex için `.claude/skills/` ve `.agents/skills/` kopyaları bulunur. `infosec-sdk-mcp` salt okunur MCP araçları sunar. DeepSeek kullanan istemcide MCP veya araç çağrısı desteği gerekir. Kurulum ve sınırlar [AI entegrasyon rehberinde](docs/ai-integration.md) açıklanır.
 
 ## AI Lab ve CI/CD
 
