@@ -39,6 +39,10 @@ infosec-skill pentest-lab
 
 The default `protect-me` output is JSON. Exit code 2 indicates a blocked policy decision, and 3 indicates an input or execution error. See [detailed reports](docs/reporting-and-feedback.md), [OWASP coverage](docs/owasp-coverage.md) and [offline penetration-testing exercises](docs/pentest-lab.md).
 
+## Security layers
+
+Use `infosec-skill security-layers` to list the review plan. Reports include layer status and evidence needed. See the [security layer guide](docs/security-layers.md).
+
 ## Local dynamic and AI checks
 
 Start the demo server in one terminal with `python examples/demo/server.py`. In another terminal, run the bounded loopback checks.

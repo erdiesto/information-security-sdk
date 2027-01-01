@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 
 from .analysis import scan, index_documents, retrieve
+from .security_layers import scan_configs, layer_coverage
 from .platform_checks import scan_platforms, grouped_report
 from .game_checks import scan_games
 from .resilience_checks import scan_resilience
@@ -114,6 +115,9 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
            hsts_manifest=None, ca_file=None, disclosure_manifest=None):
     checked = set()
     findings, warnings = scan(source, checked)
+    configs, config_warnings = scan_configs(source)
+    findings.extend(configs)
+    warnings.extend(w for w in config_warnings if w not in warnings)
     observations, resilience_warnings = scan_resilience(source)
     warnings.extend(resilience_warnings)
     platform_findings, platform_warnings, platform_checked = scan_platforms(source, observations)
@@ -169,6 +173,7 @@ def assess(source, knowledge, policy, manifest=None, base_url=None, llm_url=None
     if disclosure_run is not None:
         result["report"]["disclosure_test"] = disclosure_run
     result["report"]["owasp"] = coverage
+    result["report"]["security_layers"] = layer_coverage(findings)
     if game_checked:
         result["report"]["game_coverage"] = game_coverage(games)
     result["unmet_owasp"] = unmet

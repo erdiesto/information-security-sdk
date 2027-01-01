@@ -4,6 +4,9 @@ from pathlib import Path
 from .analysis import files_under
 
 RULES = (
+    ("GME007", {".gd"}, r"\b\w+\.save\(\s*\w*(?:owned|entitlement|purchase)\w*\s*\)",
+     "Possible local purchase entitlement storage",
+     "Review whether local state grants paid access and whether the intended threat model requires store verification."),
     ("GME001", {".gd"}, r"\bload_resource_pack\s*\(", "Godot resource pack load",
      "Verify pack provenance, signatures and allowed sources before loading."),
     ("GME002", {".gd"}, r"@rpc\s*\([^\n]*any_peer", "Godot RPC accepts any peer",

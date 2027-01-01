@@ -8,6 +8,7 @@ from .analysis import index_documents, retrieve, scan
 from .ai_lab import run_ai_lab
 from .sql_lab import run_sql_lab
 from .pentest_lab import run_pentest_lab
+from .security_layers import layer_coverage
 from .reporting import render_report, feedback_draft
 from .bounty_checks import run_bounty_checks, validate_scope
 from .protection import protect_me
@@ -41,6 +42,7 @@ def main():
     run.add_argument("--model")
     lab = commands.add_parser("lab", help="Evaluate static rules against local fixtures")
     lab.add_argument("manifest", type=Path)
+    commands.add_parser("security-layers", help="List security review layers and required evidence")
     commands.add_parser("pentest-lab", help="Run offline synthetic security regression checks")
     commands.add_parser("sql-lab", help="Demonstrate SQL injection and parameter binding in memory")
     ai_lab = commands.add_parser("ai-lab", help="Evaluate a local model with synthetic security scenarios")
@@ -142,6 +144,8 @@ def main():
         elif args.command == "protect-me":
             result = protect_me(args.source, args.policy, args.knowledge)
             exit_code = 2 if result["decision"] == "BLOCKED" else 0
+        elif args.command == "security-layers":
+            result = {"security_layers": layer_coverage([])}
         elif args.command == "pentest-lab":
             result = run_pentest_lab()
             exit_code = 2 if result["failed"] else 0

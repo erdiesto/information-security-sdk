@@ -32,3 +32,7 @@ For maintainers, `infosec-sdk feedback-draft SOURCE --policy POLICY` creates a l
 For Godot, Unity and Unreal projects, use `infosec-sdk game-catalog` and the game integrity group in `protect-me`. Review server authority, RPC ownership, economies, asset provenance, privacy and resilience. GME findings are candidates. Explain manual checks and unsupported binary or visual-script coverage. See `docs/game-security.md`.
 
 A published bounty policy may authorize specified research without a separate letter. Check its current scope and rules. `bounty-check --scope FILE --validate-only` is offline. The separate `--confirm-public-scope` profile performs only bounded public HTTPS header requests when permitted. Never infer authorization from a public site or a scope file alone. Do not run it implicitly from `protect-me`. See `docs/bounty-scope.md`.
+
+## Security layers
+
+Read `report.security_layers` and present each relevant layer's status, verification plan and evidence needed. A CANDIDATE is a source indicator. NOT_TESTED means no verified layer test is available. Never convert a lab result into a target pass. Review configuration findings for containers, Terraform and workflows. Use `security-layers` to list the review plan and `pentest-lab` for synthetic regression cases.

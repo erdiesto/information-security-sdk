@@ -18,3 +18,7 @@ Include the policy decision, evidence and location for each finding, remediation
 Use `infosec-sdk feedback-draft SOURCE --policy POLICY` to prepare a local aggregate draft. Review before sharing. Never automatically upload customer data, source or raw reports to GitHub.
 
 For game projects, review `game-catalog` and the game integrity group, including server authority and content provenance. See `docs/game-security.md`. For a published bug bounty, verify the current program rules and use the explicit bounded `bounty-check` profile only when permitted. See `docs/bounty-scope.md`.
+
+## Security layers
+
+Present `report.security_layers` alongside findings and OWASP coverage. Include the verification plan and evidence needed for each relevant layer. Configuration indicators are candidates. Synthetic lab results do not verify the target.

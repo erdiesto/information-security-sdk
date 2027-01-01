@@ -21,6 +21,14 @@ class GameChecksTests(unittest.TestCase):
             result = assess(p, None, {"block_rules": ["GME003"]})
             self.assertEqual(result["decision"], "BLOCKED")
 
+    def test_local_entitlement_storage_is_candidate(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "store.gd").write_text("cfg.save(owned_path)\n")
+            findings, _, _ = scan_games(root)
+            self.assertEqual([f["rule"] for f in findings], ["GME007"])
+            self.assertEqual(findings[0]["status"], "candidate")
+
     def test_game_only_scope_is_not_empty(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)

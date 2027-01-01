@@ -9,7 +9,7 @@ infosec-sdk game-catalog
 infosec-sdk protect-me ./game --policy ./security-policy.json --format markdown
 ```
 
-The source scanner flags six kinds of **review candidates** in conventional Godot GDScript, Unity C#, and Unreal C++ files. It does not execute game code. It may match comments or miss multiline code, generated code, visual scripts and binary assets. Rule IDs GME001–GME006 do not prove an exploitable issue. Existing policy rules determine blocking.
+The source scanner flags seven kinds of **review candidates** in conventional Godot GDScript, Unity C#, and Unreal C++ files. It does not execute game code. It may match comments or miss multiline code, generated code, visual scripts and binary assets. Rule IDs GME001–GME007 do not prove an exploitable issue. Existing policy rules determine blocking.
 
 ## Review coverage
 

@@ -24,3 +24,7 @@ Read `report.owasp.summary` and `report.owasp.entries`. Report tested scope and 
 Report information disclosure candidates for internal addresses, hostnames, system user data, paths and stack traces. Public addresses and intended user responses alone do not establish a vulnerability. Never repeat sensitive values in the report.
 
 Present `human_report` to the user with the decision, evidence, locations, remediation, coverage warnings and untested controls. For CLI use `infosec-sdk protect-me SOURCE --policy POLICY --format markdown`. A policy PASS is limited to its configured rules. Never automatically submit target findings to GitHub.
+
+## Security layers
+
+Read `report.security_layers`. Include candidate rules, verification steps and required evidence for relevant layers, including business logic, AI and RAG, infrastructure, supply chain, detection and recovery. Mark unverified layers NOT_TESTED. The `pentest-lab` command runs synthetic fixtures only.
